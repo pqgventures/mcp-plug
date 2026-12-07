@@ -76,10 +76,10 @@
   "sources": [
     {
       "url": "https://docs.warp.dev/agents/capabilities/mcp/",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Warp: MCP servers"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high"
 }

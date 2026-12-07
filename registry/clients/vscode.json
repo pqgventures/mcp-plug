@@ -15,12 +15,12 @@
   "auth": {
     "oauth": true,
     "dcr": true,
-    "cimd": null,
+    "cimd": true,
     "pkce": true,
     "headers": true,
     "note": {
-      "en": "OAuth with DCR and PKCE; secrets through `${input:...}` prompts or `${env:...}`.",
-      "pt": "OAuth com DCR e PKCE; segredos por `${input:...}` ou `${env:...}`."
+      "en": "OAuth: CIMD when the authorization server advertises it (client_id `https://vscode.dev/oauth/client-metadata.json`), otherwise DCR or a pre-registered client ID. Static headers work, but the Copilot harness can't put `${input:...}` secrets into them.",
+      "pt": "OAuth: CIMD quando o servidor de autorização anuncia suporte (client_id `https://vscode.dev/oauth/client-metadata.json`); senão DCR ou um client ID pré-registrado. Headers fixos funcionam, mas o harness do Copilot não coloca segredos `${input:...}` neles."
     }
   },
   "plans": {
@@ -29,12 +29,16 @@
   },
   "limits": [
     {
-      "en": "A chat request can use at most 128 tools.",
-      "pt": "Um pedido no chat usa no máximo 128 ferramentas."
+      "en": "The Copilot harness (default since 1.143) reads `~/.copilot/mcp-config.json` and a workspace-root `.mcp.json`. The old `servers` files (`.vscode/mcp.json`, profile `mcp.json`) belong to the Local harness, deprecated and removed in February 2027; eligible entries are forwarded until then.",
+      "pt": "O harness do Copilot (padrão desde a 1.143) lê `~/.copilot/mcp-config.json` e um `.mcp.json` na raiz do projeto. Os arquivos antigos com `servers` (`.vscode/mcp.json`, `mcp.json` do perfil) são do harness Local, descontinuado e removido em fevereiro de 2027; até lá, entradas compatíveis são repassadas."
     },
     {
-      "en": "Workspace servers need Workspace Trust.",
-      "pt": "Servidores do projeto exigem Workspace Trust."
+      "en": "Servers that use `${input:...}` or `${command:...}` aren't forwarded to the Copilot harness.",
+      "pt": "Servidores que usam `${input:...}` ou `${command:...}` não são repassados ao harness do Copilot."
+    },
+    {
+      "en": "VS Code asks you to trust a server before it starts.",
+      "pt": "O VS Code pede para você confiar no servidor antes de iniciá-lo."
     },
     {
       "en": "The install link opens a review screen; the person clicks **Install**.",
@@ -115,54 +119,69 @@
       "kind": "config",
       "transport": "both",
       "label": {
-        "en": "Or in the config file",
-        "pt": "Ou no arquivo de configuração"
+        "en": "Or in mcp-config.json",
+        "pt": "Ou no mcp-config.json"
       },
       "vars": {
+        "e": {
+          "type": "{{#isRemote}}{{transport}}{{/isRemote}}{{^isRemote}}stdio{{/isRemote}}",
+          "...": "{{entry}}",
+          "tools": [
+            "*"
+          ]
+        },
         "cfg": {
-          "servers": {
-            "{{name}}": {
-              "type": "{{#isRemote}}{{transport}}{{/isRemote}}{{^isRemote}}stdio{{/isRemote}}",
-              "...": "{{entry}}"
-            }
+          "mcpServers": {
+            "{{name}}": "{{e}}"
           }
         }
       },
       "template": "{{cfg|pretty}}",
       "format": "json",
       "file": {
-        "macos": "~/Library/Application Support/Code/User/mcp.json",
-        "windows": "%APPDATA%\\Code\\User\\mcp.json",
-        "linux": "~/.config/Code/User/mcp.json"
+        "macos": "~/.copilot/mcp-config.json",
+        "windows": "%USERPROFILE%\\.copilot\\mcp-config.json",
+        "linux": "~/.copilot/mcp-config.json"
       },
       "note": {
-        "en": "Uses `servers`, not `mcpServers`. Per project: `.vscode/mcp.json`.",
-        "pt": "Usa `servers`, e não `mcpServers`. Por projeto: `.vscode/mcp.json`."
+        "en": "Copilot Global config (`$COPILOT_HOME` if set), shared with Copilot CLI. Per project: `.mcp.json` at the workspace root, same `mcpServers` shape. The old `servers` format in `.vscode/mcp.json` is deprecated.",
+        "pt": "Configuração Copilot Global (`$COPILOT_HOME`, se definido), compartilhada com o Copilot CLI. Por projeto: `.mcp.json` na raiz, mesmo formato `mcpServers`. O formato antigo `servers` em `.vscode/mcp.json` está descontinuado."
       }
     }
   ],
   "sources": [
     {
       "url": "https://code.visualstudio.com/api/extension-guides/ai/mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "MCP developer guide (install URLs)"
     },
     {
       "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "MCP configuration reference"
     },
     {
       "url": "https://code.visualstudio.com/docs/copilot/customization/mcp-servers",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Use MCP servers in VS Code"
     },
     {
       "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-server-access",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Configure MCP server access"
+    },
+    {
+      "url": "https://code.visualstudio.com/blogs/2026/11/18/copilot-harness",
+      "checked": "2026-12-07",
+      "title": "The Copilot harness (Local harness deprecated, removal Feb 2027)"
+    },
+    {
+      "url": "https://code.visualstudio.com/updates/v1_146",
+      "checked": "2026-12-07",
+      "title": "VS Code 1.146 release notes (2026-11-11)"
     }
   ],
-  "verified": "2026-11-08",
-  "confidence": "high"
+  "verified": "2026-12-07",
+  "confidence": "medium",
+  "notes": "2026-12: config method moved from profile mcp.json (`servers`) to the Copilot harness file ~/.copilot/mcp-config.json (`mcpServers`, `tools`). Install link format unchanged; docs now only show https://vscode.dev/redirect?url=<vscode: link>, but /redirect/mcp/install?name=&config= still 302s to vscode:mcp/install. `code --add-mcp` still writes to the profile config. The 128-tool cap and plan list are no longer stated in the docs (not re-confirmed)."
 }

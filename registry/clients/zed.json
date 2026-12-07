@@ -58,18 +58,23 @@
         "linux": "~/.config/zed/settings.json"
       },
       "note": {
-        "en": "Run **zed: open settings file** and merge into `context_servers`. Or use **Settings → AI → MCP Servers → Add Server**.",
-        "pt": "Rode **zed: open settings file** e junte em `context_servers`. Ou use **Settings → AI → MCP Servers → Add Server**."
+        "en": "Run **zed: open settings file** and merge into `context_servers`. Or use **Settings → AI → MCP Servers → Add Server → Add Remote Server** (or **Add Local Server**).",
+        "pt": "Rode **zed: open settings file** e junte em `context_servers`. Ou use **Settings → AI → MCP Servers → Add Server → Add Remote Server** (ou **Add Local Server**)."
       }
     }
   ],
   "sources": [
     {
       "url": "https://zed.dev/docs/ai/mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Model Context Protocol in Zed"
+    },
+    {
+      "url": "https://zed.dev/releases/stable",
+      "checked": "2026-12-07",
+      "title": "Zed stable release notes"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

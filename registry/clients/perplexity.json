@@ -8,36 +8,44 @@
   "homepage": "https://www.perplexity.ai",
   "docs": "https://www.perplexity.ai/help-center/en/articles/11502712-local-and-remote-mcps-for-perplexity",
   "transports": {
-    "stdio": true,
+    "stdio": false,
     "http": true,
     "sse": true
   },
   "auth": {
-    "oauth": null,
-    "dcr": null,
+    "oauth": true,
+    "dcr": true,
     "cimd": null,
     "pkce": null,
-    "headers": null
+    "headers": false,
+    "note": {
+      "en": "OAuth (DCR, or enter Client ID and Secret; redirect `https://www.perplexity.ai/rest/connections/oauth_callback`), a static API key, or none. No custom request headers except the two Cloudflare Access service-token headers.",
+      "pt": "OAuth (DCR, ou informe Client ID e Secret; redirect `https://www.perplexity.ai/rest/connections/oauth_callback`), uma chave de API fixa ou nenhum. Sem headers próprios, exceto os dois headers de service token do Cloudflare Access."
+    }
   },
   "plans": {
-    "en": "Not stated for custom servers. Local servers need the Mac App Store app.",
-    "pt": "Não informado para servidores próprios. Servidores locais precisam do app da Mac App Store."
+    "en": "Plugins is on individual plans and Enterprise (Self-Serve and sales-assisted). In an organization, members need an admin to turn on **Allow members to add custom connectors** (off by default).",
+    "pt": "Plugins está nos planos individuais e no Enterprise (Self-Serve e com vendas). Numa organização, membros precisam que um admin ligue **Allow members to add custom connectors** (desligado por padrão)."
   },
   "limits": [
     {
-      "en": "Local servers only on macOS (Mac App Store app with the PerplexityXPC helper).",
-      "pt": "Servidores locais só no macOS (app da Mac App Store com o helper PerplexityXPC)."
+      "en": "Remote servers only: the Mac app doesn't support adding your own local (command-based) servers.",
+      "pt": "Só servidores remotos: o app de Mac não aceita adicionar servidores locais (por comando)."
     },
     {
-      "en": "Auth options for remote servers aren't documented.",
-      "pt": "As opções de login para servidores remotos não estão documentadas."
+      "en": "No field for custom request headers, so the server can't require one (Cloudflare Access tokens are the only exception).",
+      "pt": "Não há campo para headers próprios, então o servidor não pode exigir nenhum (a exceção são os tokens do Cloudflare Access)."
+    },
+    {
+      "en": "Use an `https://` URL; names up to 64 characters.",
+      "pt": "Use uma URL `https://`; nomes com até 64 caracteres."
     }
   ],
   "methods": [
     {
       "id": "steps",
       "kind": "steps",
-      "transport": "both",
+      "transport": "http",
       "primary": true,
       "label": {
         "en": "In Perplexity",
@@ -45,27 +53,43 @@
       },
       "steps": [
         {
-          "en": "Open **Plugins** in the sidebar → **Add custom**.",
-          "pt": "Abra **Plugins** na barra lateral → **Add custom**."
+          "en": "Open **Plugins** in the sidebar → **Add custom** → **Add MCP connector** and choose **Remote**.",
+          "pt": "Abra **Plugins** na barra lateral → **Add custom** → **Add MCP connector** e escolha **Remote**."
         },
         {
-          "en": "{{#isRemote}}Enter **{{displayName}}** and the server URL above, then sign in.{{/isRemote}}{{^isRemote}}On the **Simple** tab: name **{{displayName}}**, command `{{command}}{{#args?}} {{args|shell}}{{/args?}}`. Save.{{/isRemote}}",
-          "pt": "{{#isRemote}}Coloque **{{displayName}}** e a URL do servidor acima, depois entre na sua conta.{{/isRemote}}{{^isRemote}}Na aba **Simple**: nome **{{displayName}}**, comando `{{command}}{{#args?}} {{args|shell}}{{/args?}}`. Salve.{{/isRemote}}"
+          "en": "Name: **{{displayName}}**. MCP server URL: the URL above.{{^oauth}} Under **Advanced**, set **Authentication** to **API Key** or **None**.{{/oauth}}{{#sse}} Under **Advanced**, set **Transport** to **SSE**.{{/sse}}",
+          "pt": "Nome: **{{displayName}}**. MCP server URL: a URL acima.{{^oauth}} Em **Advanced**, coloque **Authentication** em **API Key** ou **None**.{{/oauth}}{{#sse}} Em **Advanced**, coloque **Transport** em **SSE**.{{/sse}}"
         },
         {
-          "en": "Turn it on under **Sources** on the home page.",
-          "pt": "Ligue em **Sources** na página inicial."
+          "en": "Tick **I understand custom connectors can introduce risks**, click **Add**, then select the connector card to sign in and turn it on.",
+          "pt": "Marque **I understand custom connectors can introduce risks**, clique em **Add** e depois no card do conector para entrar e ativá-lo."
         }
-      ]
+      ],
+      "headers": false
     }
   ],
   "sources": [
     {
       "url": "https://www.perplexity.ai/help-center/en/articles/11502712-local-and-remote-mcps-for-perplexity",
-      "checked": "2026-11-08",
-      "title": "Local and remote MCPs for Perplexity"
+      "checked": "2026-12-07",
+      "title": "Local and Remote MCPs for Perplexity",
+      "quote": "The Perplexity Mac app doesn't currently support adding your own local (command-based) MCP servers."
+    },
+    {
+      "url": "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors",
+      "checked": "2026-12-07",
+      "title": "Adding Custom Remote Connectors",
+      "quote": "the connector form has no field for custom request headers, so your server must not require any other custom header."
+    },
+    {
+      "url": "https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins",
+      "checked": "2026-12-07",
+      "title": "What are plugins?",
+      "quote": "Plugins is available on individual plans and on Self-Serve and sales-assisted Enterprise organizations."
     }
   ],
-  "verified": "2026-11-08",
-  "confidence": "low"
+  "verified": "2026-12-07",
+  "confidence": "medium",
+  "openUrl": "https://www.perplexity.ai/computer/plugins",
+  "notes": "2026-12: local (stdio) servers are no longer supported; steps rewritten for the remote-only Plugins flow; auth now documented (OAuth/DCR, API key, none)."
 }

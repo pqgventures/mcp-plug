@@ -29,16 +29,20 @@
   },
   "limits": [
     {
-      "en": "Tool output is capped at 25,000 tokens by default (`MAX_MCP_OUTPUT_TOKENS`).",
-      "pt": "A saída de cada ferramenta tem limite de 25.000 tokens por padrão (`MAX_MCP_OUTPUT_TOKENS`)."
+      "en": "Tool output is capped at 25,000 tokens by default (`MAX_MCP_OUTPUT_TOKENS`); text results over 50,000 characters are saved to a file.",
+      "pt": "A saída de cada ferramenta tem limite de 25.000 tokens por padrão (`MAX_MCP_OUTPUT_TOKENS`); resultados de texto acima de 50.000 caracteres são salvos em arquivo."
     },
     {
-      "en": "Headless runs (`claude -p`, Agent SDK) can't do the OAuth sign-in; sign in once interactively.",
-      "pt": "Execuções sem tela (`claude -p`, Agent SDK) não fazem o login OAuth; entre uma vez no modo interativo."
+      "en": "Headless runs (`claude -p`, Agent SDK) can't do the OAuth sign-in; sign in once interactively or with `claude mcp login <name>`.",
+      "pt": "Execuções sem tela (`claude -p`, Agent SDK) não fazem o login OAuth; entre uma vez no modo interativo ou com `claude mcp login <nome>`."
     },
     {
       "en": "`--scope user` makes the server available in every project; the default `local` scope is only the current folder.",
       "pt": "`--scope user` deixa o servidor em todos os projetos; o escopo padrão `local` vale só para a pasta atual."
+    },
+    {
+      "en": "`claude mcp add --web <name> <url>` adds a remote server as a claude.ai connector instead (paid plans; v2.1.330+, Team and Enterprise v2.1.332+).",
+      "pt": "`claude mcp add --web <nome> <url>` adiciona um servidor remoto como conector do claude.ai (planos pagos; v2.1.330+, Team e Enterprise v2.1.332+)."
     }
   ],
   "methods": [
@@ -97,7 +101,7 @@
   "sources": [
     {
       "url": "https://code.claude.com/docs/en/mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Connect Claude Code to tools via MCP",
       "quote": "Claude Code also supports servers that use a Client ID Metadata Document (CIMD) instead of Dynamic Client Registration"
     },
@@ -105,9 +109,14 @@
       "url": "https://code.claude.com/docs/en/plugin-marketplaces",
       "checked": "2026-11-08",
       "title": "Plugin marketplaces"
+    },
+    {
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "checked": "2026-12-07",
+      "title": "Claude Code changelog (2.1.335 adds claude mcp add --web)"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high",
   "notes": "Plugins: /plugin marketplace add owner/repo, /plugin install name@marketplace (servers in .mcp.json of the plugin). SSE deprecated; --transport http falls back to SSE."
 }

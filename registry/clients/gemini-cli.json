@@ -101,16 +101,21 @@
   "sources": [
     {
       "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "MCP servers with Gemini CLI"
     },
     {
       "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Gemini CLI extensions"
+    },
+    {
+      "url": "https://github.com/google-gemini/gemini-cli/releases",
+      "checked": "2026-12-07",
+      "title": "Releases v0.68.0–v0.72.1 (no MCP install changes)"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high",
   "notes": "Extensions: gemini extensions install https://github.com/<owner>/<repo> (gemini-extension.json with mcpServers)."
 }

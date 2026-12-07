@@ -1,0 +1,103 @@
+{
+  "$schema": "../schema.json",
+  "id": "grok-build",
+  "name": "Grok Build",
+  "vendor": "xAI",
+  "category": "cli",
+  "color": "#000000",
+  "homepage": "https://docs.grok.com/build",
+  "docs": "https://docs.grok.com/build/features/mcp-servers",
+  "transports": {
+    "stdio": true,
+    "http": true,
+    "sse": null
+  },
+  "auth": {
+    "oauth": true,
+    "dcr": null,
+    "cimd": null,
+    "pkce": null,
+    "headers": true,
+    "note": {
+      "en": "OAuth servers open a browser on first use (or press `i` in the TUI); tokens stay in `~/.grok/mcp_credentials.json`.",
+      "pt": "Servidores com OAuth abrem o navegador no primeiro uso (ou aperte `i` na TUI); os tokens ficam em `~/.grok/mcp_credentials.json`."
+    }
+  },
+  "plans": {
+    "en": "Anyone using Grok Build; the MCP docs don't tie it to a plan.",
+    "pt": "Qualquer pessoa que usa o Grok Build; a documentação de MCP não liga isso a um plano."
+  },
+  "limits": [
+    {
+      "en": "Also reads `~/.claude.json`, `.cursor/mcp.json` and `.mcp.json`, below `config.toml` in priority.",
+      "pt": "Também lê `~/.claude.json`, `.cursor/mcp.json` e `.mcp.json`, com prioridade menor que o `config.toml`."
+    },
+    {
+      "en": "`--scope project` writes `.grok/config.toml`; a project server replaces a user server with the same name.",
+      "pt": "`--scope project` grava em `.grok/config.toml`; um servidor do projeto substitui o do usuário com o mesmo nome."
+    },
+    {
+      "en": "Servers have 30 s to start by default (`startup_timeout_sec`).",
+      "pt": "O servidor tem 30 s para iniciar por padrão (`startup_timeout_sec`)."
+    }
+  ],
+  "methods": [
+    {
+      "id": "cli-http",
+      "kind": "command",
+      "transport": "http",
+      "sse": false,
+      "primary": true,
+      "label": {
+        "en": "Run in your terminal",
+        "pt": "Rode no terminal"
+      },
+      "template": "grok mcp add --transport http {{name|shell}} {{url|shell}}{{#headerLines}} --header {{.|shell}}{{/headerLines}}"
+    },
+    {
+      "id": "cli-stdio",
+      "kind": "command",
+      "transport": "stdio",
+      "primary": true,
+      "label": {
+        "en": "Run in your terminal",
+        "pt": "Rode no terminal"
+      },
+      "template": "grok mcp add {{name|shell}} -- {{commandArray|shell}}",
+      "note": {
+        "en": "{{#hasEnv}}Add the environment variables as `env` in config.toml (below).{{/hasEnv}}",
+        "pt": "{{#hasEnv}}Coloque as variáveis de ambiente em `env` no config.toml (abaixo).{{/hasEnv}}"
+      }
+    },
+    {
+      "id": "config",
+      "kind": "config",
+      "transport": "both",
+      "sse": false,
+      "label": {
+        "en": "Or in config.toml",
+        "pt": "Ou no config.toml"
+      },
+      "format": "toml",
+      "template": "[mcp_servers.{{name|tomlkey}}]\n{{#isRemote}}url = {{url|toml}}\n{{#hasHeaders}}headers = {{headers|toml}}\n{{/hasHeaders}}{{/isRemote}}{{^isRemote}}command = {{command|toml}}\n{{#args?}}args = {{args|toml}}\n{{/args?}}{{#hasEnv}}env = {{env|toml}}\n{{/hasEnv}}{{/isRemote}}",
+      "file": {
+        "any": "~/.grok/config.toml"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.grok.com/build/features/mcp-servers",
+      "checked": "2026-12-07",
+      "title": "Grok Build: MCP servers"
+    },
+    {
+      "url": "https://docs.grok.com/build",
+      "checked": "2026-12-07",
+      "title": "Grok Build docs"
+    }
+  ],
+  "verified": "2026-12-07",
+  "confidence": "medium",
+  "notes": "Tools are namespaced <server>__<tool>. grok mcp list|doctor [name]|remove; /mcps in a session. Docs cover the terminal (TUI); the desktop Agents Window isn't described."
+}

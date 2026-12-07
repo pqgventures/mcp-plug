@@ -17,10 +17,10 @@
     "dcr": true,
     "cimd": true,
     "pkce": true,
-    "headers": false,
+    "headers": true,
     "note": {
-      "en": "Remote servers are added as Claude connectors (OAuth). Local servers run from the config file or a .mcpb extension.",
-      "pt": "Servidores remotos entram como conectores do Claude (OAuth). Locais rodam pelo arquivo de configuração ou por uma extensão .mcpb."
+      "en": "Remote servers are added as Claude connectors: OAuth (CIMD, DCR or your own client) and/or up to 4 fixed request headers. Local servers run from the config file or a .mcpb extension.",
+      "pt": "Servidores remotos entram como conectores do Claude: OAuth (CIMD, DCR ou client próprio) e/ou até 4 cabeçalhos fixos. Locais rodam pelo arquivo de configuração ou por uma extensão .mcpb."
     }
   },
   "plans": {
@@ -41,8 +41,8 @@
       "pt": "Instalações pela Microsoft Store (MSIX) podem guardar o arquivo em `%LOCALAPPDATA%\\Packages\\<pacote do Claude>\\LocalCache\\Roaming\\Claude\\`."
     },
     {
-      "en": "Ship local servers as a one-click `.mcpb` extension: `npx @anthropic-ai/mcpb init` then `mcpb pack`.",
-      "pt": "Distribua servidores locais como extensão `.mcpb` de um clique: `npx @anthropic-ai/mcpb init` e depois `mcpb pack`."
+      "en": "Ship local servers as a one-click `.mcpb` extension (`npm install -g @anthropic-ai/mcpb`, `mcpb init`, `mcpb pack`). People install it under **Settings → Desktop app → Extensions → Manage** (older builds: **Settings → Extensions**).",
+      "pt": "Distribua servidores locais como extensão `.mcpb` de um clique (`npm install -g @anthropic-ai/mcpb`, `mcpb init`, `mcpb pack`). A pessoa instala em **Configurações → App para desktop → Extensões → Gerenciar** (versões antigas: **Configurações → Extensões**)."
     }
   ],
   "methods": [
@@ -50,7 +50,6 @@
       "id": "connector-link",
       "kind": "link",
       "transport": "http",
-      "headers": false,
       "primary": true,
       "label": {
         "en": "Add to Claude",
@@ -58,13 +57,13 @@
       },
       "template": "https://claude.ai/new?modal=add-custom-connector&connectorName={{displayName|uri}}&connectorUrl={{url|uri}}#customize/connectors",
       "note": {
-        "en": "Remote servers are Claude connectors: add it once and it shows up in Claude Desktop too.",
-        "pt": "Servidores remotos são conectores do Claude: adicione uma vez e ele aparece também no Claude Desktop."
+        "en": "Remote servers are Claude connectors: add it once and it shows up in Claude Desktop too.{{#hasHeaders}} Add {{#headerLines}}`{{.}}` {{/headerLines}}under **Request headers** (or **Advanced**).{{/hasHeaders}}",
+        "pt": "Servidores remotos são conectores do Claude: adicione uma vez e ele aparece também no Claude Desktop.{{#hasHeaders}} Adicione {{#headerLines}}`{{.}}` {{/headerLines}}em **Request headers** (ou **Advanced**).{{/hasHeaders}}"
       },
       "oneClick": true,
       "short": {
-        "en": "Click **Add**, then **Connect**.",
-        "pt": "Clique em **Adicionar** e depois em **Conectar**."
+        "en": "{{#hasHeaders}}Add the headers under **Request headers**, then click{{/hasHeaders}}{{^hasHeaders}}Click{{/hasHeaders}} **Add**, then **Connect**.",
+        "pt": "{{#hasHeaders}}Adicione os cabeçalhos em **Request headers** e clique em{{/hasHeaders}}{{^hasHeaders}}Clique em{{/hasHeaders}} **Adicionar** e depois em **Conectar**."
       }
     },
     {
@@ -99,25 +98,30 @@
   "sources": [
     {
       "url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Getting started with local MCP servers on Claude Desktop"
     },
     {
       "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Connect to local MCP servers"
     },
     {
       "url": "https://github.com/modelcontextprotocol/mcpb",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "MCP Bundles (.mcpb)"
     },
     {
       "url": "https://github.com/anthropics/claude-code/issues/67843",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "MSIX config path issue"
+    },
+    {
+      "url": "https://claude.com/docs/connectors/custom/add-unlisted",
+      "checked": "2026-12-07",
+      "title": "Add an unlisted connector (request headers, desktop extensions)"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high"
 }

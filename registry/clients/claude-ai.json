@@ -18,24 +18,24 @@
     "dcr": true,
     "cimd": true,
     "pkce": true,
-    "headers": false,
+    "headers": true,
     "note": {
-      "en": "OAuth with Claude's published client identity (CIMD), automatic registration (DCR) or your own client ID. Static request headers are a limited beta (up to 4 headers).",
-      "pt": "OAuth com a identidade publicada do Claude (CIMD), registro automático (DCR) ou client ID próprio. Cabeçalhos fixos são um beta restrito (até 4)."
+      "en": "OAuth with Claude's published client identity (CIMD), automatic registration (DCR) or your own client ID. Up to 4 fixed request headers on every plan, alone or with OAuth: `authorization`, `x-api-key` and `x-auth-token` always work, other names need Anthropic's approval, and with OAuth you can't set `Authorization`.",
+      "pt": "OAuth com a identidade publicada do Claude (CIMD), registro automático (DCR) ou client ID próprio. Até 4 cabeçalhos fixos em todos os planos, sozinhos ou com OAuth: `authorization`, `x-api-key` e `x-auth-token` sempre funcionam, outros nomes precisam de aprovação da Anthropic, e com OAuth não dá para definir `Authorization`."
     }
   },
   "plans": {
-    "en": "All plans. Free allows one custom connector. On Team and Enterprise only owners add connectors; members then connect.",
-    "pt": "Todos os planos. O gratuito permite um conector personalizado. Em Team e Enterprise só os donos adicionam; os membros depois conectam."
+    "en": "All plans (Free, Pro, Max, Ultra, Team, Enterprise). Free allows one custom connector. On Team and Enterprise owners add connectors (on Enterprise, also members whose custom role manages libraries); members then connect.",
+    "pt": "Todos os planos (Free, Pro, Max, Ultra, Team, Enterprise). O gratuito permite um conector personalizado. Em Team e Enterprise os donos adicionam (no Enterprise, também membros com papel personalizado que gerencia bibliotecas); os membros depois conectam."
   },
   "limits": [
     {
-      "en": "Remote only: Claude connects from Anthropic's cloud, so the server must be reachable from the internet (no localhost or VPN).",
-      "pt": "Só remoto: o Claude conecta a partir da nuvem da Anthropic, então o servidor precisa estar acessível pela internet (sem localhost nem VPN)."
+      "en": "Remote only: Claude connects from Anthropic's cloud on port 443, so the server must be reachable from the internet (no localhost, VPN or other ports).",
+      "pt": "Só remoto: o Claude conecta a partir da nuvem da Anthropic pela porta 443, então o servidor precisa estar acessível pela internet (sem localhost, VPN nem outras portas)."
     },
     {
-      "en": "A connector can't be edited. To change the URL or the sign-in, remove it and add it again.",
-      "pt": "Um conector não pode ser editado. Para mudar a URL ou o login, remova e adicione de novo."
+      "en": "A connector can't be edited. To change the URL, the sign-in or the headers, remove it and add it again.",
+      "pt": "Um conector não pode ser editado. Para mudar a URL, o login ou os cabeçalhos, remova e adicione de novo."
     },
     {
       "en": "Connectors added on the web also show up in Claude Desktop, the mobile apps and Claude Code.",
@@ -46,8 +46,8 @@
       "pt": "Não coloque query string na URL do MCP (`/mcp?x=1`): o conector falha com erro de conexão."
     },
     {
-      "en": "For servers that need an API key, a per-user URL with the key in the path (`/mcp/<key>`) works where headers don't.",
-      "pt": "Para servidores que pedem chave, uma URL por pessoa com a chave no caminho (`/mcp/<chave>`) funciona onde cabeçalhos não funcionam."
+      "en": "Request headers are one shared credential (on Team and Enterprise the whole organization uses it). For a per-user key, use OAuth or a per-user URL with the key in the path (`/mcp/<key>`).",
+      "pt": "Cabeçalhos fixos são uma credencial compartilhada (em Team e Enterprise a organização inteira usa a mesma). Para chave por pessoa, use OAuth ou uma URL por pessoa com a chave no caminho (`/mcp/<chave>`)."
     }
   ],
   "methods": [
@@ -55,7 +55,6 @@
       "id": "add-link",
       "kind": "link",
       "transport": "http",
-      "headers": false,
       "primary": true,
       "label": {
         "en": "Add to Claude",
@@ -63,32 +62,31 @@
       },
       "template": "https://claude.ai/new?modal=add-custom-connector&connectorName={{displayName|uri}}&connectorUrl={{url|uri}}#customize/connectors",
       "note": {
-        "en": "Opens Claude's Add custom connector window with the name and URL filled in. Click **Add**, then **Connect**.",
-        "pt": "Abre a janela Adicionar conector personalizado do Claude com nome e URL preenchidos. Clique em **Adicionar** e depois em **Conectar**."
+        "en": "Opens Claude's Add custom connector window with the name and URL filled in. Click **Continue** if shown, {{#hasHeaders}}add {{#headerLines}}`{{.}}` {{/headerLines}}under **Request headers** (or **Advanced**), {{/hasHeaders}}then **Add** and **Connect**.",
+        "pt": "Abre a janela Adicionar conector personalizado do Claude com nome e URL preenchidos. Clique em **Continuar** se aparecer, {{#hasHeaders}}adicione {{#headerLines}}`{{.}}` {{/headerLines}}em **Request headers** (ou **Advanced**), {{/hasHeaders}}depois em **Adicionar** e **Conectar**."
       },
       "oneClick": true,
       "short": {
-        "en": "Click **Add**, then **Connect**.",
-        "pt": "Clique em **Adicionar** e depois em **Conectar**."
+        "en": "{{#hasHeaders}}Add the headers under **Request headers**, then click{{/hasHeaders}}{{^hasHeaders}}Click{{/hasHeaders}} **Add**, then **Connect**.",
+        "pt": "{{#hasHeaders}}Adicione os cabeçalhos em **Request headers** e clique em{{/hasHeaders}}{{^hasHeaders}}Clique em{{/hasHeaders}} **Adicionar** e depois em **Conectar**."
       }
     },
     {
       "id": "steps",
       "kind": "steps",
       "transport": "http",
-      "headers": false,
       "label": {
         "en": "Or by hand",
         "pt": "Ou à mão"
       },
       "steps": [
         {
-          "en": "In Claude, open **Customize → Connectors** and click **+ → Add custom connector**.",
-          "pt": "No Claude, abra **Personalizar → Conectores** e clique em **+ → Adicionar conector personalizado**."
+          "en": "In Claude, open **Customize → Connectors** and click **Add → Add custom connector**.",
+          "pt": "No Claude, abra **Personalizar → Conectores** e clique em **Adicionar → Adicionar conector personalizado**."
         },
         {
-          "en": "Name: **{{displayName}}**. URL: the server URL above.",
-          "pt": "Nome: **{{displayName}}**. URL: a URL do servidor acima."
+          "en": "URL: the server URL above. Name: **{{displayName}}**. Click **Continue** if shown.{{#hasHeaders}} Add {{#headerLines}}`{{.}}` {{/headerLines}}under **Request headers** (or **Advanced**).{{/hasHeaders}}",
+          "pt": "URL: a URL do servidor acima. Nome: **{{displayName}}**. Clique em **Continuar** se aparecer.{{#hasHeaders}} Adicione {{#headerLines}}`{{.}}` {{/headerLines}}em **Request headers** (ou **Advanced**).{{/hasHeaders}}"
         },
         {
           "en": "Click **Add**, then **Connect**{{#oauth}} and sign in{{/oauth}}.",
@@ -100,17 +98,17 @@
   "sources": [
     {
       "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Get started with custom connectors using remote MCP"
     },
     {
       "url": "https://claude.com/docs/connectors/building/authentication",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Connectors: authentication"
     },
     {
       "url": "https://claude.com/docs/connectors/custom/add-unlisted",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Add an unlisted connector"
     },
     {
@@ -119,7 +117,7 @@
       "title": "Dilligence README (add-custom-connector link used in production)"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high",
-  "notes": "The modal/connectorName/connectorUrl parameters are undocumented but used in production (Dilligence, 2026-11). Directory submissions: claude.ai/directory/manage (paid plan)."
+  "notes": "The modal/connectorName/connectorUrl parameters are undocumented but used in production (Dilligence, 2026-11). Directory submissions: claude.ai/directory/manage (paid plan). 2026-12: request headers left beta (all plans, up to 4; custom header names need Anthropic approval)."
 }

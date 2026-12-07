@@ -1,7 +1,7 @@
 {
   "$schema": "../schema.json",
   "id": "windsurf",
-  "name": "Windsurf",
+  "name": "Windsurf (Devin Desktop)",
   "vendor": "Cognition",
   "category": "ide",
   "color": "#0b8f6b",
@@ -109,21 +109,27 @@
   "sources": [
     {
       "url": "https://docs.devin.ai/desktop/cascade/mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Devin Local customizations (Windsurf Cascade MCP)"
     },
     {
       "url": "https://docs.devin.ai/cli/extensibility/mcp/configuration",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Devin CLI MCP configuration"
     },
     {
       "url": "https://docs.devin.ai/cli/reference/configuration/read-config-from",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Config import sources"
+    },
+    {
+      "url": "https://docs.devin.ai/desktop/changelog",
+      "checked": "2026-12-07",
+      "title": "Devin Desktop changelog",
+      "quote": "Windsurf is now Devin Desktop. (v3.0.12, June 2, 2026)"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium",
-  "notes": "docs.windsurf.com/windsurf/cascade/mcp 308-redirects to docs.devin.ai. No install deeplink documented."
+  "notes": "Windsurf was renamed Devin Desktop in v3.0.12 (2026-06-02); windsurf.com 308-redirects to devin.ai/desktop and docs.windsurf.com to docs.devin.ai. No install deeplink documented. Releases v3.14–v3.16.16 (to 2026-12-03) bring no MCP install/config changes."
 }

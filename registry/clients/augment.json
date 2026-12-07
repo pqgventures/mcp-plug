@@ -13,11 +13,15 @@
     "sse": true
   },
   "auth": {
-    "oauth": null,
-    "dcr": null,
+    "oauth": true,
+    "dcr": true,
     "cimd": null,
     "pkce": null,
-    "headers": true
+    "headers": true,
+    "note": {
+      "en": "Auggie CLI supports OAuth for MCP servers, including dynamic client registration (per the changelog); the docs only show headers.",
+      "pt": "O Auggie CLI faz OAuth com servidores MCP, inclusive registro dinâmico de cliente (segundo o changelog); a documentação só mostra headers."
+    }
   },
   "plans": {
     "en": "Not stated.",
@@ -78,16 +82,22 @@
   "sources": [
     {
       "url": "https://docs.augmentcode.com/setup-augment/mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Augment: MCP"
     },
     {
       "url": "https://docs.augmentcode.com/cli/integrations",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Auggie CLI integrations",
       "quote": "auggie mcp add-json <name> <json>"
+    },
+    {
+      "url": "https://github.com/augmentcode/auggie/blob/main/CHANGELOG.md",
+      "checked": "2026-12-07",
+      "title": "Auggie CLI changelog",
+      "quote": "Added OAuth authentication support for MCP (Model Context Protocol) servers"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

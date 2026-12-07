@@ -1,7 +1,7 @@
 // mcp-plug core: turns a server description + the client registry into install actions.
 // Runs unchanged in browsers and Node (no dependencies).
 
-export const VERSION = '0.2.1';
+export const VERSION = '0.3.0';
 
 const SAFE_SHELL = /^[A-Za-z0-9_\/.:=@%+,-]+$/;
 

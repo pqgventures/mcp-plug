@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-08",
+  "updated": "2026-12-07",
   "defaults": [
     "claude-ai",
     "chatgpt",
@@ -47,6 +47,10 @@
     "augment",
     "continue",
     "amazon-q",
-    "instinct"
+    "instinct",
+    "antigravity",
+    "factory-droid",
+    "grok",
+    "grok-build"
   ]
 }

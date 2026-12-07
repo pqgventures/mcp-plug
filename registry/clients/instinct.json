@@ -36,11 +36,11 @@
   "sources": [
     {
       "url": "https://instinct.com",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Instinct"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium",
-  "notes": "Based on PQG's Instinct reach research (2026-10-17..20); instinct.com has only home, terms and privacy."
+  "notes": "Based on PQG's Instinct reach research (2026-10-17..20). As of 2026-12-07 instinct.com adds a login (app.instinct.com), an empty blog and invites, but still no MCP or connector docs; third-party posts claiming MCP links work are unofficial."
 }

@@ -6,7 +6,7 @@
   "category": "desktop",
   "color": "#7c3aed",
   "homepage": "https://msty.ai",
-  "docs": "https://docs.msty.ai/studio/toolbox/tools",
+  "docs": "https://docs.msty.ai/studio/v3/toolbox/tools",
   "transports": {
     "stdio": true,
     "http": true,
@@ -15,13 +15,17 @@
   "auth": {
     "oauth": true,
     "dcr": null,
-    "cimd": null,
+    "cimd": true,
     "pkce": null,
-    "headers": true
+    "headers": true,
+    "note": {
+      "en": "The 3.x docs list bearer token and OAuth; custom headers are documented only for 2.x.",
+      "pt": "A documentação do 3.x cita bearer token e OAuth; headers personalizados só estão documentados no 2.x."
+    }
   },
   "plans": {
-    "en": "Not stated. Studio Web needs Studio Desktop to run tools.",
-    "pt": "Não informado. O Studio Web precisa do Studio Desktop para rodar ferramentas."
+    "en": "Not stated. Desktop is on 3.x; Studio Web stays on 2.x and needs Studio Desktop (Remote Connections or Sidecar) to run tools. 3.x doesn't support Enterprise features yet.",
+    "pt": "Não informado. O Desktop está no 3.x; o Studio Web fica no 2.x e precisa do Studio Desktop (Remote Connections ou Sidecar) para rodar ferramentas. O 3.x ainda não tem os recursos do Enterprise."
   },
   "limits": [
     {
@@ -72,11 +76,28 @@
   ],
   "sources": [
     {
-      "url": "https://docs.msty.ai/studio/toolbox/tools",
-      "checked": "2026-11-08",
-      "title": "Msty Studio: Tools"
+      "url": "https://docs.msty.ai/studio/v3/toolbox/tools",
+      "checked": "2026-12-07",
+      "title": "Msty Studio 3: Tools"
+    },
+    {
+      "url": "https://docs.msty.ai/studio/v3/getting-started",
+      "checked": "2026-12-07",
+      "title": "Msty Studio 3: Getting started",
+      "quote": "Msty Studio 3.x does not currently support Enterprise features"
+    },
+    {
+      "url": "https://docs.msty.ai/studio/v2/toolbox/tools",
+      "checked": "2026-12-07",
+      "title": "Msty Studio 2: Tools"
+    },
+    {
+      "url": "https://msty.ai/resources/changelog/studio/",
+      "checked": "2026-12-07",
+      "title": "Msty Studio changelog",
+      "quote": "Added CIMD support for MCP OAuth registration"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

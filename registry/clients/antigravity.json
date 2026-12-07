@@ -1,0 +1,119 @@
+{
+  "$schema": "../schema.json",
+  "id": "antigravity",
+  "name": "Antigravity",
+  "vendor": "Google",
+  "category": "ide",
+  "color": "#4285f4",
+  "homepage": "https://antigravity.google",
+  "docs": "https://antigravity.google/docs/mcp/",
+  "transports": {
+    "stdio": true,
+    "http": true,
+    "sse": false
+  },
+  "auth": {
+    "oauth": true,
+    "dcr": true,
+    "cimd": true,
+    "pkce": true,
+    "headers": true,
+    "note": {
+      "en": "OAuth with PKCE for servers that support CIMD (App, CLI and IDE 2.6.0+) or DCR; a fixed `oauth.clientId` also works. Sign in with **Authenticate** in the App or `/mcp` in the CLI.",
+      "pt": "OAuth com PKCE para servidores com CIMD (App, CLI e IDE 2.6.0+) ou DCR; um `oauth.clientId` fixo também serve. O login é em **Authenticate** no App ou `/mcp` na CLI."
+    }
+  },
+  "plans": {
+    "en": "Every tier, including Free, gets all product features; MCP isn't tied to a plan. Workspace plans don't include Antigravity.",
+    "pt": "Todos os planos, inclusive o Free, têm todos os recursos; MCP não depende de plano. Planos do Workspace não incluem o Antigravity."
+  },
+  "limits": [
+    {
+      "en": "No legacy SSE: only stdio and Streamable HTTP (`serverUrl`).",
+      "pt": "Sem SSE antigo: só stdio e Streamable HTTP (`serverUrl`)."
+    },
+    {
+      "en": "The App, IDE and CLI share `~/.gemini/config/mcp_config.json`; `agy mcp add` always writes there. A workspace's `.agents/mcp_config.json` is edited by hand.",
+      "pt": "App, IDE e CLI usam o mesmo `~/.gemini/config/mcp_config.json`; o `agy mcp add` sempre grava nele. O `.agents/mcp_config.json` do projeto é editado à mão."
+    },
+    {
+      "en": "Servers get 5 min to connect and 3 min per tool call by default (`timeoutSeconds`).",
+      "pt": "Por padrão, o servidor tem 5 min para conectar e 3 min por chamada de ferramenta (`timeoutSeconds`)."
+    }
+  ],
+  "methods": [
+    {
+      "id": "cli-http",
+      "kind": "command",
+      "transport": "http",
+      "sse": false,
+      "primary": true,
+      "label": {
+        "en": "Run in your terminal",
+        "pt": "Rode no terminal"
+      },
+      "template": "agy mcp add --type http{{#headerLines}} -H {{.|shell}}{{/headerLines}} {{name|shell}} {{url|shell}}",
+      "note": {
+        "en": "{{#oauth}}Then run `/mcp` in the CLI, pick **{{name}}** and choose **Authenticate**.{{/oauth}}",
+        "pt": "{{#oauth}}Depois rode `/mcp` na CLI, escolha **{{name}}** e clique em **Authenticate**.{{/oauth}}"
+      }
+    },
+    {
+      "id": "cli-stdio",
+      "kind": "command",
+      "transport": "stdio",
+      "primary": true,
+      "label": {
+        "en": "Run in your terminal",
+        "pt": "Rode no terminal"
+      },
+      "template": "agy mcp add{{#envPairs}} -e {{.|shell}}{{/envPairs}} {{name|shell}} -- {{commandArray|shell}}"
+    },
+    {
+      "id": "config",
+      "kind": "config",
+      "transport": "both",
+      "sse": false,
+      "label": {
+        "en": "Or in mcp_config.json",
+        "pt": "Ou no mcp_config.json"
+      },
+      "format": "json",
+      "vars": {
+        "a": {
+          "serverUrl": "{{#isRemote}}{{url}}{{/isRemote}}",
+          "headers": "{{headers}}",
+          "...": "{{localEntry}}"
+        },
+        "cfg": {
+          "mcpServers": {
+            "{{name}}": "{{a}}"
+          }
+        }
+      },
+      "template": "{{cfg|pretty}}",
+      "file": {
+        "any": "~/.gemini/config/mcp_config.json"
+      },
+      "note": {
+        "en": "In the IDE: **…** in the agent panel → **MCP Servers → Manage MCP Servers → View raw config**.",
+        "pt": "Na IDE: **…** no painel do agente → **MCP Servers → Manage MCP Servers → View raw config**."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://antigravity.google/docs/mcp/",
+      "checked": "2026-12-07",
+      "title": "Antigravity: MCP"
+    },
+    {
+      "url": "https://antigravity.google/docs/plans/",
+      "checked": "2026-12-07",
+      "title": "Antigravity: Plans"
+    }
+  ],
+  "verified": "2026-12-07",
+  "confidence": "high",
+  "notes": "CIMD client_id https://antigravity.google/oauth/client-metadata.json; redirect https://antigravity.google/oauth-callback (Remote Agents use DCR only). Plugins: agy plugin install <plugin> (<plugin-root>/mcp_config.json)."
+}

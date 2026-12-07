@@ -82,20 +82,20 @@
   "sources": [
     {
       "url": "https://lmstudio.ai/docs/app/mcp/deeplink",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Add to LM Studio button"
     },
     {
       "url": "https://lmstudio.ai/docs/app/mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Use MCP servers"
     },
     {
       "url": "https://lmstudio.ai/blog/lmstudio-v0.3.17",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "LM Studio 0.3.17"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

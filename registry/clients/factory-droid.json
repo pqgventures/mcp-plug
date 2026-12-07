@@ -1,0 +1,115 @@
+{
+  "$schema": "../schema.json",
+  "id": "factory-droid",
+  "name": "Factory Droid",
+  "vendor": "Factory",
+  "category": "cli",
+  "color": "#ef6f2e",
+  "homepage": "https://factory.ai",
+  "docs": "https://docs.factory.com/harness/mcp",
+  "transports": {
+    "stdio": true,
+    "http": true,
+    "sse": true
+  },
+  "auth": {
+    "oauth": true,
+    "dcr": true,
+    "cimd": true,
+    "pkce": null,
+    "headers": true,
+    "note": {
+      "en": "OAuth by default (DCR, or Factory's client metadata when the server supports CIMD); sign in with `droid mcp auth` or `/mcp`. `--no-oauth` for header or API-key servers.",
+      "pt": "OAuth por padrão (DCR, ou os metadados de cliente da Factory quando o servidor aceita CIMD); o login é com `droid mcp auth` ou `/mcp`. `--no-oauth` para servidores com header ou chave de API."
+    }
+  },
+  "plans": {
+    "en": "Needs a Factory account (`/login` or `FACTORY_API_KEY`); the docs don't tie MCP to a plan.",
+    "pt": "Pede uma conta da Factory (`/login` ou `FACTORY_API_KEY`); a documentação não liga MCP a um plano."
+  },
+  "limits": [
+    {
+      "en": "`droid mcp add` and the registry always write the user config; a project's `.factory/mcp.json` is edited by hand.",
+      "pt": "O `droid mcp add` e o registro sempre gravam na configuração do usuário; o `.factory/mcp.json` do projeto é editado à mão."
+    },
+    {
+      "en": "`${NAME}` expands only in `env`, `headers` and the OAuth client id/secret; an unset variable makes that server fail.",
+      "pt": "`${NOME}` só é expandido em `env`, `headers` e no client id/secret do OAuth; uma variável vazia faz o servidor falhar."
+    },
+    {
+      "en": "Connect timeout: 10 s for HTTP/SSE, 30 s for stdio (`connectTimeout`).",
+      "pt": "Tempo para conectar: 10 s em HTTP/SSE e 30 s em stdio (`connectTimeout`)."
+    }
+  ],
+  "methods": [
+    {
+      "id": "cli-http",
+      "kind": "command",
+      "transport": "http",
+      "primary": true,
+      "label": {
+        "en": "Run in your terminal",
+        "pt": "Rode no terminal"
+      },
+      "template": "droid mcp add {{name|shell}} {{url|shell}} --type {{transport}}{{#headerLines}} --header {{.|shell}}{{/headerLines}}{{^oauth}}{{#hasHeaders}} --no-oauth{{/hasHeaders}}{{/oauth}}{{#oauth}}\ndroid mcp auth{{/oauth}}"
+    },
+    {
+      "id": "cli-stdio",
+      "kind": "command",
+      "transport": "stdio",
+      "primary": true,
+      "label": {
+        "en": "Run in your terminal",
+        "pt": "Rode no terminal"
+      },
+      "vars": {
+        "cmdline": "{{commandArray|shell}}"
+      },
+      "template": "droid mcp add {{name|shell}} {{cmdline|shell}}{{#envPairs}} --env {{.|shell}}{{/envPairs}}"
+    },
+    {
+      "id": "config",
+      "kind": "config",
+      "transport": "both",
+      "label": {
+        "en": "Or in mcp.json",
+        "pt": "Ou no mcp.json"
+      },
+      "format": "json",
+      "vars": {
+        "d": {
+          "type": "{{#isRemote}}{{#sse}}sse{{/sse}}{{^sse}}http{{/sse}}{{/isRemote}}",
+          "...": "{{entry}}"
+        },
+        "cfg": {
+          "mcpServers": {
+            "{{name}}": "{{d}}"
+          }
+        }
+      },
+      "template": "{{cfg|pretty}}",
+      "file": {
+        "any": "~/.factory/mcp.json"
+      },
+      "note": {
+        "en": "Droid reloads when the file changes. For the whole team, use `.factory/mcp.json` in the repo.",
+        "pt": "O Droid recarrega quando o arquivo muda. Para o time todo, use `.factory/mcp.json` no repositório."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.factory.com/harness/mcp",
+      "checked": "2026-12-07",
+      "title": "Factory: Model Context Protocol (MCP)"
+    },
+    {
+      "url": "https://docs.factory.com/droid-cli/cli-reference",
+      "checked": "2026-12-07",
+      "title": "Droid CLI reference"
+    }
+  ],
+  "verified": "2026-12-07",
+  "confidence": "high",
+  "notes": "/mcp → Add from Registry lists 40+ preconfigured servers. Org-managed settings: mcpPolicy, mcpAutonomyUrlOverrides."
+}

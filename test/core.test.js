@@ -44,7 +44,7 @@ test('VS Code link is name + typed config as URL-encoded JSON after the "?"', ()
   assert.equal(w.origin + w.pathname, 'https://vscode.dev/redirect/mcp/install');
   assert.deepEqual(JSON.parse(w.searchParams.get('config')), { type: 'http', url: HEADERS.url, headers: HEADERS.headers });
   const local = action(plan(registry, LOCAL, { clients: ['vscode'] }), 'vscode', 'config');
-  assert.equal(JSON.parse(local.text).servers.files.type, 'stdio');
+  assert.equal(JSON.parse(local.text).mcpServers.files.type, 'stdio');
 });
 
 test('LM Studio link holds one server entry; Goose repeats arg=', () => {
@@ -56,14 +56,15 @@ test('LM Studio link holds one server entry; Goose repeats arg=', () => {
   assert.deepEqual(u.searchParams.getAll('arg'), LOCAL.args);
 });
 
-test('Claude link pre-fills name and URL; header-only servers are reported as unsupported', () => {
+test('Claude link pre-fills name and URL; header servers get the add link plus header steps', () => {
   const a = action(plan(registry, REMOTE, { clients: ['claude-ai'] }), 'claude-ai', 'add-link');
   const u = new URL(a.href);
   assert.equal(u.searchParams.get('connectorUrl'), REMOTE.url);
   assert.equal(u.searchParams.get('modal'), 'add-custom-connector');
   const h = find(plan(registry, HEADERS, { clients: ['claude-ai'] }), 'claude-ai');
-  assert.equal(h.actions.length, 0);
-  assert.equal(h.unsupported, 'headers');
+  assert.equal(h.unsupported, undefined);
+  assert.ok(h.actions.some((x) => x.method === 'add-link'));
+  assert.ok(action([h], 'claude-ai', 'steps').steps.some((st) => st.includes('Authorization: Bearer ${ACME_KEY}')));
 });
 
 test('CLI commands: Claude Code, Codex, Gemini CLI', () => {
@@ -80,7 +81,8 @@ test('CLI commands: Claude Code, Codex, Gemini CLI', () => {
 });
 
 test('stdio-only clients reach remote servers through mcp-remote', () => {
-  const b = find(plan(registry, HEADERS, { clients: ['boltai'] }), 'boltai');
+  const stdioOnly = { ...registry, clients: registry.clients.map((c) => (c.id === 'boltai' ? { ...c, transports: { stdio: true, http: false, sse: false } } : c)) };
+  const b = find(plan(stdioOnly, HEADERS, { clients: ['boltai'] }), 'boltai');
   assert.ok(b.actions.some((a) => a.bridged));
   const cfg = JSON.parse(b.actions.find((a) => a.kind === 'config' && a.bridged).text);
   assert.deepEqual(cfg.mcpServers.acme.args, ['-y', 'mcp-remote', HEADERS.url, '--header', 'Authorization:Bearer ${ACME_KEY}']);

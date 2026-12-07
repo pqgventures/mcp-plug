@@ -87,20 +87,20 @@
   "sources": [
     {
       "url": "https://goose-docs.ai/docs/getting-started/using-extensions/",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Using extensions"
     },
     {
       "url": "https://goose-docs.ai/deeplink-generator/",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Goose deeplink generator"
     },
     {
       "url": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/config-files.md",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Config files"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high"
 }

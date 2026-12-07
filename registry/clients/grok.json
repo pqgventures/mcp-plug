@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema.json",
+  "id": "grok",
+  "name": "Grok",
+  "vendor": "xAI",
+  "category": "chat",
+  "color": "#000000",
+  "homepage": "https://grok.com",
+  "docs": "https://docs.grok.com/grok/connectors",
+  "openUrl": "https://grok.com/connectors",
+  "transports": {
+    "stdio": false,
+    "http": true,
+    "sse": null
+  },
+  "auth": {
+    "oauth": null,
+    "dcr": null,
+    "cimd": null,
+    "pkce": null,
+    "headers": null,
+    "note": {
+      "en": "The docs only say to \"complete any required authentication\" after entering the URL; OAuth details aren't documented.",
+      "pt": "A documentação só diz para \"completar a autenticação necessária\" depois de colar a URL; os detalhes do OAuth não estão documentados."
+    }
+  },
+  "plans": {
+    "en": "Connectors are available to all Grok users. On Grok Business and Enterprise, a team admin (Team Read-Write) adds the connector in console.x.ai first.",
+    "pt": "Conectores estão disponíveis para todos os usuários do Grok. No Grok Business e Enterprise, um admin do time (Team Read-Write) adiciona o conector no console.x.ai antes."
+  },
+  "limits": [
+    {
+      "en": "Remote only: the server must be reachable over the public internet (local servers need a tunnel).",
+      "pt": "Só remoto: o servidor precisa estar acessível pela internet (servidores locais precisam de um túnel)."
+    }
+  ],
+  "methods": [
+    {
+      "id": "open",
+      "kind": "link",
+      "transport": "http",
+      "primary": true,
+      "label": {
+        "en": "Open Grok connectors",
+        "pt": "Abrir conectores do Grok"
+      },
+      "template": "https://grok.com/connectors"
+    },
+    {
+      "id": "steps",
+      "kind": "steps",
+      "transport": "http",
+      "label": {
+        "en": "Then",
+        "pt": "Depois"
+      },
+      "steps": [
+        {
+          "en": "Click **New Connector** → **Custom**.",
+          "pt": "Clique em **New Connector** → **Custom**."
+        },
+        {
+          "en": "Paste the server URL above{{#oauth}} and sign in{{/oauth}}.",
+          "pt": "Cole a URL do servidor acima{{#oauth}} e entre na sua conta{{/oauth}}."
+        }
+      ],
+      "note": {
+        "en": "Grok Business/Enterprise: an admin opens **console.x.ai → Grok Business → Connectors → + Add Connector → Other**; members then connect on grok.com/connectors.",
+        "pt": "Grok Business/Enterprise: um admin abre **console.x.ai → Grok Business → Connectors → + Add Connector → Other**; depois cada pessoa conecta em grok.com/connectors."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.grok.com/grok/connectors",
+      "checked": "2026-12-07",
+      "title": "Grok: Connectors"
+    },
+    {
+      "url": "https://docs.grok.com/grok/connector-management",
+      "checked": "2026-12-07",
+      "title": "Grok: Connector management"
+    }
+  ],
+  "verified": "2026-12-07",
+  "confidence": "medium"
+}

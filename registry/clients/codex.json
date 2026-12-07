@@ -6,7 +6,7 @@
   "category": "cli",
   "color": "#10a37f",
   "homepage": "https://developers.openai.com/codex",
-  "docs": "https://developers.openai.com/codex/mcp",
+  "docs": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
   "transports": {
     "stdio": true,
     "http": true,
@@ -19,8 +19,8 @@
     "pkce": true,
     "headers": true,
     "note": {
-      "en": "OAuth with `codex mcp login <name>`; bearer token from an environment variable or fixed `http_headers`.",
-      "pt": "OAuth com `codex mcp login <nome>`; token bearer por variável de ambiente ou `http_headers` fixos."
+      "en": "OAuth with `codex mcp login <name>` (CIMD when the server supports it, else DCR, or your own client with `--oauth-client-id`); bearer token from an environment variable or fixed `http_headers`.",
+      "pt": "OAuth com `codex mcp login <nome>` (CIMD quando o servidor suporta, senão DCR, ou client próprio com `--oauth-client-id`); token bearer por variável de ambiente ou `http_headers` fixos."
     }
   },
   "plans": {
@@ -88,17 +88,22 @@
   ],
   "sources": [
     {
-      "url": "https://developers.openai.com/codex/mcp",
-      "checked": "2026-11-08",
-      "title": "Codex: Model Context Protocol"
+      "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+      "checked": "2026-12-07",
+      "title": "Codex: Model Context Protocol (moved from developers.openai.com/codex/mcp)"
     },
     {
-      "url": "https://developers.openai.com/codex/config-reference",
-      "checked": "2026-11-08",
-      "title": "Codex configuration reference"
+      "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "checked": "2026-12-07",
+      "title": "Codex configuration reference (moved from developers.openai.com/codex/config-reference)"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/changelog",
+      "checked": "2026-12-07",
+      "title": "Codex changelog"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high",
   "notes": "Plugins: codex plugin marketplace add <repo>; codex plugin add <plugin>@<marketplace> (.codex-plugin/plugin.json + .mcp.json)."
 }

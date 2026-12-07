@@ -71,27 +71,31 @@
         "macos": "~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
         "windows": "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json",
         "linux": "~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json"
+      },
+      "note": {
+        "en": "Cline CLI uses `~/.cline/data/settings/cline_mcp_settings.json` (override with `CLINE_MCP_SETTINGS_PATH`).",
+        "pt": "O Cline CLI usa `~/.cline/data/settings/cline_mcp_settings.json` (dá para trocar com `CLINE_MCP_SETTINGS_PATH`)."
       }
     }
   ],
   "sources": [
     {
       "url": "https://docs.cline.bot/mcp/mcp-overview",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Cline MCP overview"
     },
     {
       "url": "https://github.com/cline/mcp-marketplace",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Cline MCP marketplace"
     },
     {
       "url": "https://docs.cline.bot/enterprise-solutions/configuration/infrastructure-configuration/control-other-cline-features/mcp-server-controls",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "MCP server controls"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium",
   "notes": "Marketplace listing: GitHub issue in cline/mcp-marketplace with repo, 400x400 logo; Cline installs by reading README.md or llms-install.md."
 }

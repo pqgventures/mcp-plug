@@ -74,10 +74,10 @@
   "sources": [
     {
       "url": "https://kilo.ai/docs/features/mcp/using-mcp-in-kilo-code",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Using MCP in Kilo Code"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

@@ -1,12 +1,12 @@
 {
   "$schema": "../schema.json",
   "id": "cursor",
-  "name": "Cursor",
+  "name": "Cursor (Grok Build)",
   "vendor": "Anysphere",
   "category": "ide",
   "color": "#111111",
   "homepage": "https://cursor.com",
-  "docs": "https://cursor.com/docs/context/mcp",
+  "docs": "https://docs.grok.com/build/agents-window/mcp",
   "transports": {
     "stdio": true,
     "http": true,
@@ -29,12 +29,12 @@
   },
   "limits": [
     {
-      "en": "Install links are capped at 10,000 characters.",
-      "pt": "Links de instalação têm limite de 10.000 caracteres."
+      "en": "Install links are capped at 10,000 characters. The app is now called Grok Build but still uses `cursor://` links and `~/.cursor/` paths.",
+      "pt": "Links de instalação têm limite de 10.000 caracteres. O app agora se chama Grok Build, mas continua usando links `cursor://` e caminhos `~/.cursor/`."
     },
     {
-      "en": "Cloud Agents keep MCP sign-ins separate from the desktop app.",
-      "pt": "Os Cloud Agents têm login de MCP separado do app."
+      "en": "Cloud Agents don't read `~/.cursor/mcp.json` and keep MCP sign-ins separate from the desktop app.",
+      "pt": "Os Cloud Agents não leem o `~/.cursor/mcp.json` e têm login de MCP separado do app."
     }
   ],
   "methods": [
@@ -85,26 +85,33 @@
   ],
   "sources": [
     {
-      "url": "https://cursor.com/docs/context/mcp/install-links",
-      "checked": "2026-11-08",
-      "title": "Cursor MCP install links"
+      "url": "https://docs.grok.com/build/agents-window/mcp/install-links",
+      "checked": "2026-12-07",
+      "title": "Grok Build (Cursor) MCP install links (moved from cursor.com/docs/context/mcp/install-links)"
     },
     {
-      "url": "https://cursor.com/docs/context/mcp",
-      "checked": "2026-11-08",
-      "title": "Cursor MCP"
+      "url": "https://docs.grok.com/build/agents-window/mcp",
+      "checked": "2026-12-07",
+      "title": "Grok Build (Cursor) MCP (moved from cursor.com/docs/context/mcp)"
     },
     {
-      "url": "https://cursor.com/docs/integrations/deeplinks",
-      "checked": "2026-11-08",
-      "title": "Cursor deeplinks"
+      "url": "https://docs.grok.com/build/agents-window/reference/deeplinks",
+      "checked": "2026-12-07",
+      "title": "Grok Build (Cursor) deeplinks",
+      "quote": "Grok Build registers the `cursor://` URL scheme, and the handler id is `anysphere.cursor-deeplink`."
     },
     {
-      "url": "https://forum.cursor.com/t/mcp-oauth-cimd-support-plans-and-timelines/148096/2",
-      "checked": "2026-11-08",
-      "title": "CIMD support (forum)"
+      "url": "https://forum.cursor.com/t/mcp-oauth-cimd-support-plans-and-timelines/148096",
+      "checked": "2026-12-07",
+      "title": "CIMD support (forum; no staff update since 2026-05)"
+    },
+    {
+      "url": "https://cursor.com/changelog",
+      "checked": "2026-12-07",
+      "title": "Changelog (\"Cursor is now Grok Build\" banner)"
     }
   ],
-  "verified": "2026-11-08",
-  "confidence": "high"
+  "verified": "2026-12-07",
+  "confidence": "medium",
+  "notes": "2026-12: Cursor rebranded to Grok Build; docs moved to docs.grok.com (this entry is the desktop Agents Window; the terminal app is the separate grok-build entry). Deeplink scheme and ~/.cursor paths unchanged. The https://cursor.com/install-mcp web link still returns 200 but is no longer documented (confidence lowered). Vendor after the rebrand not confirmed."
 }

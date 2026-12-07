@@ -91,20 +91,20 @@
   "sources": [
     {
       "url": "https://opencode.ai/docs/mcp-servers/",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "OpenCode MCP servers"
     },
     {
       "url": "https://opencode.ai/docs/config/",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "OpenCode config"
     },
     {
-      "url": "https://github.com/sst/opencode/blob/dev/packages/web/src/content/docs/mcp-servers.mdx",
-      "checked": "2026-11-08",
+      "url": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
+      "checked": "2026-12-07",
       "title": "MCP servers doc source"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high"
 }

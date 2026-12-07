@@ -13,11 +13,15 @@
     "sse": true
   },
   "auth": {
-    "oauth": null,
-    "dcr": null,
-    "cimd": null,
+    "oauth": true,
+    "dcr": true,
+    "cimd": true,
     "pkce": null,
-    "headers": true
+    "headers": true,
+    "note": {
+      "en": "The CLI signs in to OAuth servers itself (DCR or CIMD) and refreshes tokens; static client IDs and secrets can be set too. The docs page doesn't cover OAuth yet; the changelog does.",
+      "pt": "O CLI faz o login OAuth sozinho (DCR ou CIMD) e renova os tokens; também aceita client ID e secret fixos. A página de docs ainda não fala de OAuth; o changelog fala."
+    }
   },
   "plans": {
     "en": "Any Copilot plan. Organization policies (MCP registry and allowlist) can limit which servers run.",
@@ -83,15 +87,21 @@
   "sources": [
     {
       "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Add MCP servers to Copilot CLI"
     },
     {
       "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/extend-coding-agent-with-mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Extend the Copilot cloud agent with MCP"
+    },
+    {
+      "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+      "checked": "2026-12-07",
+      "title": "GitHub Copilot CLI changelog",
+      "quote": "Add Client ID Metadata Document (CIMD) support for MCP OAuth sign-in"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high"
 }

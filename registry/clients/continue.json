@@ -17,7 +17,7 @@
     "dcr": null,
     "cimd": null,
     "pkce": null,
-    "headers": null
+    "headers": true
   },
   "plans": {
     "en": "Open source; local config needs no plan.",
@@ -29,8 +29,8 @@
       "pt": "MCP só funciona no modo Agent."
     },
     {
-      "en": "Auth for remote servers isn't documented.",
-      "pt": "O login de servidores remotos não está documentado."
+      "en": "Headers go in `requestOptions.headers`; OAuth for remote servers isn't documented.",
+      "pt": "Headers vão em `requestOptions.headers`; OAuth de servidores remotos não está documentado."
     }
   ],
   "methods": [
@@ -44,7 +44,7 @@
         "pt": "Salve como bloco no projeto"
       },
       "format": "yaml",
-      "template": "name: {{displayName|yaml}}\nversion: 0.0.1\nschema: v1\nmcpServers:\n  - name: {{name|yaml}}\n{{#isRemote}}    type: {{#sse}}sse{{/sse}}{{^sse}}streamable-http{{/sse}}\n    url: {{url|yaml}}\n{{/isRemote}}{{^isRemote}}    type: stdio\n    command: {{command|yaml}}\n    args: {{args|json}}\n{{#hasEnv}}    env:\n{{#envList}}      {{key|yaml}}: {{value|yaml}}\n{{/envList}}{{/hasEnv}}{{/isRemote}}",
+      "template": "name: {{displayName|yaml}}\nversion: 0.0.1\nschema: v1\nmcpServers:\n  - name: {{name|yaml}}\n{{#isRemote}}    type: {{#sse}}sse{{/sse}}{{^sse}}streamable-http{{/sse}}\n    url: {{url|yaml}}\n{{#hasHeaders}}    requestOptions:\n      headers:\n{{#headerList}}        {{key|yaml}}: {{value|yaml}}\n{{/headerList}}{{/hasHeaders}}{{/isRemote}}{{^isRemote}}    type: stdio\n    command: {{command|yaml}}\n    args: {{args|json}}\n{{#hasEnv}}    env:\n{{#envList}}      {{key|yaml}}: {{value|yaml}}\n{{/envList}}{{/hasEnv}}{{/isRemote}}",
       "file": {
         "any": ".continue/mcpServers/{{name|slug}}.yaml"
       }
@@ -53,10 +53,16 @@
   "sources": [
     {
       "url": "https://docs.continue.dev/customize/deep-dives/mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Continue: MCP"
+    },
+    {
+      "url": "https://docs.continue.dev/reference",
+      "checked": "2026-12-07",
+      "title": "Continue config.yaml reference",
+      "quote": "Optional request options for sse and streamable-http servers. Same format as model requestOptions"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "low"
 }

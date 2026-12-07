@@ -17,11 +17,15 @@
     "dcr": true,
     "cimd": null,
     "pkce": null,
-    "headers": true
+    "headers": true,
+    "note": {
+      "en": "Detected automatically on **Connect**: none, HTTP Bearer token / Basic auth (Authorization header), or OAuth 2.1 with DCR.",
+      "pt": "Detectado sozinho ao clicar em **Conectar**: nenhum, token Bearer / Basic auth (header Authorization) ou OAuth 2.1 com DCR."
+    }
   },
   "plans": {
-    "en": "Admins add connectors. On Free, Pro and Student the account owner is the admin; on Team and Enterprise an organization admin adds them.",
-    "pt": "Quem adiciona conectores é o admin. No Free, Pro e Student o dono da conta é o admin; em Team e Enterprise, um admin da organização."
+    "en": "Admins add connectors. On Free, Pro and Student the account owner is the admin. Team and Enterprise aren't covered on the page anymore.",
+    "pt": "Quem adiciona conectores é o admin. No Free, Pro e Student o dono da conta é o admin. A página não fala mais de Team e Enterprise."
   },
   "limits": [
     {
@@ -66,10 +70,11 @@
   "sources": [
     {
       "url": "https://docs.mistral.ai/vibe/work/connectors/mcp-connectors",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Mistral Work: MCP connectors"
     }
   ],
-  "verified": "2026-11-08",
-  "confidence": "medium"
+  "verified": "2026-12-07",
+  "confidence": "medium",
+  "notes": "2026-12: the page only calls the product **Work** (Vibe → Vibe Work); \"Le Chat\" no longer appears (old chat is \"Chat (legacy)\"). Steps unchanged."
 }

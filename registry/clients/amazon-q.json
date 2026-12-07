@@ -20,17 +20,25 @@
     "headers": true
   },
   "plans": {
-    "en": "Not stated. AWS now points people to Kiro.",
-    "pt": "Não informado. A AWS agora indica o Kiro."
+    "en": "No new signups since May 15, 2026. Existing Pro users keep access until end of support on April 30, 2027; AWS points people to Kiro.",
+    "pt": "Sem novas assinaturas desde 15 de maio de 2026. Quem já é Pro mantém o acesso até o fim do suporte em 30 de abril de 2027; a AWS indica o Kiro."
   },
   "limits": [
     {
-      "en": "Being replaced by Kiro; new features land in Kiro first.",
-      "pt": "Está sendo substituído pelo Kiro; novidades chegam primeiro no Kiro."
+      "en": "The IDE plugins reach end of support on April 30, 2027; use Kiro instead.",
+      "pt": "Os plugins de IDE perdem suporte em 30 de abril de 2027; use o Kiro."
     },
     {
       "en": "The workspace config wins over the global one.",
       "pt": "A configuração do projeto vale mais que a global."
+    },
+    {
+      "en": "The MCP panel saves servers to `~/.aws/amazonq/default.json`; `mcp.json` is the legacy file, still read by default (`useLegacyMcpJson`).",
+      "pt": "O painel de MCP salva os servidores em `~/.aws/amazonq/default.json`; o `mcp.json` é o arquivo legado, ainda lido por padrão (`useLegacyMcpJson`)."
+    },
+    {
+      "en": "Local (stdio) servers start only after you trust the workspace.",
+      "pt": "Servidores locais (stdio) só iniciam depois que você confia no workspace."
     }
   ],
   "methods": [
@@ -62,10 +70,16 @@
   "sources": [
     {
       "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/mcp-ide.html",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Amazon Q Developer: MCP in the IDE"
+    },
+    {
+      "url": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
+      "checked": "2026-12-07",
+      "title": "Amazon Q Developer end of support announcement",
+      "quote": "Amazon Q Developer IDE plugins and paid Subscriptions will reach end of support on April 30, 2027"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "low"
 }

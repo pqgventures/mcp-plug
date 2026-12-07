@@ -14,19 +14,27 @@
   },
   "auth": {
     "oauth": true,
-    "dcr": null,
-    "cimd": null,
+    "dcr": true,
+    "cimd": true,
     "pkce": null,
-    "headers": true
+    "headers": true,
+    "note": {
+      "en": "Junie tries a Client ID Metadata Document first, then Dynamic Client Registration, or uses an `oauth.clientId` you set. In Air in IDEs, click **Sign in** on the server's card.",
+      "pt": "O Junie tenta primeiro um Client ID Metadata Document, depois o registro dinâmico de cliente (DCR), ou usa um `oauth.clientId` que você definir. No Air in IDEs, clique em **Sign in** no card do servidor."
+    }
   },
   "plans": {
-    "en": "JetBrains AI access in a JetBrains IDE (AI Assistant or Junie).",
-    "pt": "Acesso ao JetBrains AI numa IDE da JetBrains (AI Assistant ou Junie)."
+    "en": "AI Assistant and Junie need JetBrains AI access. Air in IDEs (bundled since 2026.3) needs no separate license and can use your own agent providers.",
+    "pt": "AI Assistant e Junie precisam de acesso ao JetBrains AI. O Air in IDEs (incluído desde a 2026.3) não pede licença separada e pode usar seus próprios provedores de agente."
   },
   "limits": [
     {
-      "en": "AI Assistant and Junie keep separate server lists.",
-      "pt": "AI Assistant e Junie têm listas de servidores separadas."
+      "en": "AI Assistant, Junie and Air in IDEs keep separate server lists.",
+      "pt": "AI Assistant, Junie e Air in IDEs têm listas de servidores separadas."
+    },
+    {
+      "en": "Air in IDEs doesn't support SSE servers.",
+      "pt": "O Air in IDEs não aceita servidores SSE."
     },
     {
       "en": "Junie waits 60 s per request by default.",
@@ -76,20 +84,63 @@
         "windows": "%USERPROFILE%\\.junie\\mcp\\mcp.json",
         "linux": "~/.junie/mcp/mcp.json"
       }
+    },
+    {
+      "id": "air",
+      "kind": "config",
+      "transport": "both",
+      "sse": false,
+      "label": {
+        "en": "Air in IDEs (2026.3+)",
+        "pt": "Air in IDEs (2026.3+)"
+      },
+      "format": "json",
+      "vars": {
+        "cfg": {
+          "mcpServers": {
+            "{{name}}": "{{entry}}"
+          }
+        }
+      },
+      "template": "{{cfg|pretty}}",
+      "file": {
+        "macos": "~/.jetbrains/mcp/mcp.json",
+        "windows": "%USERPROFILE%\\.jetbrains\\mcp\\mcp.json",
+        "linux": "~/.jetbrains/mcp/mcp.json"
+      },
+      "note": {
+        "en": "Open **Settings → AI → Air → MCP Servers → Edit MCPs**, merge into `mcpServers`, save, reload the list and click **OK**.",
+        "pt": "Abra **Settings → AI → Air → MCP Servers → Edit MCPs**, junte em `mcpServers`, salve, recarregue a lista e clique em **OK**."
+      }
     }
   ],
   "sources": [
     {
       "url": "https://www.jetbrains.com/help/ai-assistant/mcp.html",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "AI Assistant: MCP"
     },
     {
       "url": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Junie MCP configuration"
+    },
+    {
+      "url": "https://www.jetbrains.com/help/air/air-in-ides-extend-agent-capabilities.html",
+      "checked": "2026-12-07",
+      "title": "Air in IDEs: connect external MCP servers"
+    },
+    {
+      "url": "https://www.jetbrains.com/help/air/air-in-ides-overview.html",
+      "checked": "2026-12-07",
+      "title": "Air in IDEs overview"
+    },
+    {
+      "url": "https://www.jetbrains.com/help/air/changelog-2026-11-08.html",
+      "checked": "2026-12-07",
+      "title": "Air changelog, November 8, 2026"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

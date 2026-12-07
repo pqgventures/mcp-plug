@@ -36,6 +36,10 @@
     {
       "en": "The consumer Microsoft Copilot app has no documented way to add custom MCP servers.",
       "pt": "O app Microsoft Copilot para consumidor não tem jeito documentado de adicionar MCP próprio."
+    },
+    {
+      "en": "On Microsoft Copilot harness agents, only a limited number of MCP servers run in the same turn; extra servers are skipped.",
+      "pt": "Em agentes do harness do Microsoft Copilot, só um número limitado de servidores MCP roda no mesmo turno; os excedentes são ignorados."
     }
   ],
   "methods": [
@@ -60,6 +64,10 @@
         {
           "en": "Authentication: **{{#oauth}}OAuth 2.0{{/oauth}}{{^oauth}}{{#hasHeaders}}API key{{/hasHeaders}}{{^hasHeaders}}None{{/hasHeaders}}{{/oauth}}** → **Create**, then create a connection and **Add to agent**.",
           "pt": "Autenticação: **{{#oauth}}OAuth 2.0{{/oauth}}{{^oauth}}{{#hasHeaders}}API key{{/hasHeaders}}{{^hasHeaders}}None{{/hasHeaders}}{{/oauth}}** → **Create**, depois crie a conexão e clique em **Add to agent**."
+        },
+        {
+          "en": "Agent on the new Microsoft Copilot harness (preview)? Use **Build → Tools → Add tool → Add → Model Context Protocol (MCP)**, fill Name, Description, Server URL and Authentication, then **Add** and **Save**.",
+          "pt": "Agente no novo harness do Microsoft Copilot (preview)? Use **Build → Tools → Add tool → Add → Model Context Protocol (MCP)**, preencha Name, Description, Server URL e Authentication, depois **Add** e **Save**."
         }
       ]
     }
@@ -67,15 +75,20 @@
   "sources": [
     {
       "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Add an existing MCP server to an agent"
     },
     {
       "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Extend your agent with MCP"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-mcp-server",
+      "checked": "2026-12-07",
+      "title": "Copilot Studio: add an MCP server (Microsoft Copilot harness, preview)"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

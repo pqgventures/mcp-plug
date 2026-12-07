@@ -1,6 +1,6 @@
 {
-  "version": "0.2.1",
-  "updated": "2026-11-08",
+  "version": "0.3.0",
+  "updated": "2026-12-07",
   "order": [
     "claude-ai",
     "chatgpt",
@@ -36,7 +36,11 @@
     "augment",
     "continue",
     "amazon-q",
-    "instinct"
+    "instinct",
+    "antigravity",
+    "factory-droid",
+    "grok",
+    "grok-build"
   ],
   "defaults": [
     "claude-ai",
@@ -72,17 +76,25 @@
         "headers": true
       },
       "plans": {
-        "en": "Not stated. AWS now points people to Kiro.",
-        "pt": "Não informado. A AWS agora indica o Kiro."
+        "en": "No new signups since May 15, 2026. Existing Pro users keep access until end of support on April 30, 2027; AWS points people to Kiro.",
+        "pt": "Sem novas assinaturas desde 15 de maio de 2026. Quem já é Pro mantém o acesso até o fim do suporte em 30 de abril de 2027; a AWS indica o Kiro."
       },
       "limits": [
         {
-          "en": "Being replaced by Kiro; new features land in Kiro first.",
-          "pt": "Está sendo substituído pelo Kiro; novidades chegam primeiro no Kiro."
+          "en": "The IDE plugins reach end of support on April 30, 2027; use Kiro instead.",
+          "pt": "Os plugins de IDE perdem suporte em 30 de abril de 2027; use o Kiro."
         },
         {
           "en": "The workspace config wins over the global one.",
           "pt": "A configuração do projeto vale mais que a global."
+        },
+        {
+          "en": "The MCP panel saves servers to `~/.aws/amazonq/default.json`; `mcp.json` is the legacy file, still read by default (`useLegacyMcpJson`).",
+          "pt": "O painel de MCP salva os servidores em `~/.aws/amazonq/default.json`; o `mcp.json` é o arquivo legado, ainda lido por padrão (`useLegacyMcpJson`)."
+        },
+        {
+          "en": "Local (stdio) servers start only after you trust the workspace.",
+          "pt": "Servidores locais (stdio) só iniciam depois que você confia no workspace."
         }
       ],
       "methods": [
@@ -114,12 +126,136 @@
       "sources": [
         {
           "url": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/mcp-ide.html",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Amazon Q Developer: MCP in the IDE"
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/",
+          "checked": "2026-12-07",
+          "title": "Amazon Q Developer end of support announcement",
+          "quote": "Amazon Q Developer IDE plugins and paid Subscriptions will reach end of support on April 30, 2027"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "low"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "vendor": "Google",
+      "category": "ide",
+      "color": "#4285f4",
+      "homepage": "https://antigravity.google",
+      "docs": "https://antigravity.google/docs/mcp/",
+      "transports": {
+        "stdio": true,
+        "http": true,
+        "sse": false
+      },
+      "auth": {
+        "oauth": true,
+        "dcr": true,
+        "cimd": true,
+        "pkce": true,
+        "headers": true,
+        "note": {
+          "en": "OAuth with PKCE for servers that support CIMD (App, CLI and IDE 2.6.0+) or DCR; a fixed `oauth.clientId` also works. Sign in with **Authenticate** in the App or `/mcp` in the CLI.",
+          "pt": "OAuth com PKCE para servidores com CIMD (App, CLI e IDE 2.6.0+) ou DCR; um `oauth.clientId` fixo também serve. O login é em **Authenticate** no App ou `/mcp` na CLI."
+        }
+      },
+      "plans": {
+        "en": "Every tier, including Free, gets all product features; MCP isn't tied to a plan. Workspace plans don't include Antigravity.",
+        "pt": "Todos os planos, inclusive o Free, têm todos os recursos; MCP não depende de plano. Planos do Workspace não incluem o Antigravity."
+      },
+      "limits": [
+        {
+          "en": "No legacy SSE: only stdio and Streamable HTTP (`serverUrl`).",
+          "pt": "Sem SSE antigo: só stdio e Streamable HTTP (`serverUrl`)."
+        },
+        {
+          "en": "The App, IDE and CLI share `~/.gemini/config/mcp_config.json`; `agy mcp add` always writes there. A workspace's `.agents/mcp_config.json` is edited by hand.",
+          "pt": "App, IDE e CLI usam o mesmo `~/.gemini/config/mcp_config.json`; o `agy mcp add` sempre grava nele. O `.agents/mcp_config.json` do projeto é editado à mão."
+        },
+        {
+          "en": "Servers get 5 min to connect and 3 min per tool call by default (`timeoutSeconds`).",
+          "pt": "Por padrão, o servidor tem 5 min para conectar e 3 min por chamada de ferramenta (`timeoutSeconds`)."
+        }
+      ],
+      "methods": [
+        {
+          "id": "cli-http",
+          "kind": "command",
+          "transport": "http",
+          "sse": false,
+          "primary": true,
+          "label": {
+            "en": "Run in your terminal",
+            "pt": "Rode no terminal"
+          },
+          "template": "agy mcp add --type http{{#headerLines}} -H {{.|shell}}{{/headerLines}} {{name|shell}} {{url|shell}}",
+          "note": {
+            "en": "{{#oauth}}Then run `/mcp` in the CLI, pick **{{name}}** and choose **Authenticate**.{{/oauth}}",
+            "pt": "{{#oauth}}Depois rode `/mcp` na CLI, escolha **{{name}}** e clique em **Authenticate**.{{/oauth}}"
+          }
+        },
+        {
+          "id": "cli-stdio",
+          "kind": "command",
+          "transport": "stdio",
+          "primary": true,
+          "label": {
+            "en": "Run in your terminal",
+            "pt": "Rode no terminal"
+          },
+          "template": "agy mcp add{{#envPairs}} -e {{.|shell}}{{/envPairs}} {{name|shell}} -- {{commandArray|shell}}"
+        },
+        {
+          "id": "config",
+          "kind": "config",
+          "transport": "both",
+          "sse": false,
+          "label": {
+            "en": "Or in mcp_config.json",
+            "pt": "Ou no mcp_config.json"
+          },
+          "format": "json",
+          "vars": {
+            "a": {
+              "serverUrl": "{{#isRemote}}{{url}}{{/isRemote}}",
+              "headers": "{{headers}}",
+              "...": "{{localEntry}}"
+            },
+            "cfg": {
+              "mcpServers": {
+                "{{name}}": "{{a}}"
+              }
+            }
+          },
+          "template": "{{cfg|pretty}}",
+          "file": {
+            "any": "~/.gemini/config/mcp_config.json"
+          },
+          "note": {
+            "en": "In the IDE: **…** in the agent panel → **MCP Servers → Manage MCP Servers → View raw config**.",
+            "pt": "Na IDE: **…** no painel do agente → **MCP Servers → Manage MCP Servers → View raw config**."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://antigravity.google/docs/mcp/",
+          "checked": "2026-12-07",
+          "title": "Antigravity: MCP"
+        },
+        {
+          "url": "https://antigravity.google/docs/plans/",
+          "checked": "2026-12-07",
+          "title": "Antigravity: Plans"
+        }
+      ],
+      "verified": "2026-12-07",
+      "confidence": "high",
+      "notes": "CIMD client_id https://antigravity.google/oauth/client-metadata.json; redirect https://antigravity.google/oauth-callback (Remote Agents use DCR only). Plugins: agy plugin install <plugin> (<plugin-root>/mcp_config.json)."
     },
     {
       "id": "augment",
@@ -135,11 +271,15 @@
         "sse": true
       },
       "auth": {
-        "oauth": null,
-        "dcr": null,
+        "oauth": true,
+        "dcr": true,
         "cimd": null,
         "pkce": null,
-        "headers": true
+        "headers": true,
+        "note": {
+          "en": "Auggie CLI supports OAuth for MCP servers, including dynamic client registration (per the changelog); the docs only show headers.",
+          "pt": "O Auggie CLI faz OAuth com servidores MCP, inclusive registro dinâmico de cliente (segundo o changelog); a documentação só mostra headers."
+        }
       },
       "plans": {
         "en": "Not stated.",
@@ -200,17 +340,23 @@
       "sources": [
         {
           "url": "https://docs.augmentcode.com/setup-augment/mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Augment: MCP"
         },
         {
           "url": "https://docs.augmentcode.com/cli/integrations",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Auggie CLI integrations",
           "quote": "auggie mcp add-json <name> <json>"
+        },
+        {
+          "url": "https://github.com/augmentcode/auggie/blob/main/CHANGELOG.md",
+          "checked": "2026-12-07",
+          "title": "Auggie CLI changelog",
+          "quote": "Added OAuth authentication support for MCP (Model Context Protocol) servers"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -220,42 +366,69 @@
       "category": "desktop",
       "color": "#f59e0b",
       "homepage": "https://boltai.com",
-      "docs": "https://docs.boltai.com/docs/plugins/mcp-servers.md",
+      "docs": "https://help.boltai.com/en/articles/3595143-mcp-servers-and-connectors",
       "transports": {
         "stdio": true,
-        "http": null,
+        "http": true,
         "sse": true
       },
       "auth": {
-        "oauth": null,
+        "oauth": true,
         "dcr": null,
         "cimd": null,
         "pkce": null,
-        "headers": null
+        "headers": true,
+        "note": {
+          "en": "Custom connectors offer No authentication, OAuth (browser) or Custom headers.",
+          "pt": "Conectores personalizados oferecem No authentication, OAuth (browser) ou Custom headers."
+        }
       },
       "plans": {
-        "en": "MCP since Mac app 1.34; plan not stated.",
-        "pt": "MCP desde o app de Mac 1.34; plano não informado."
+        "en": "Plan not stated.",
+        "pt": "Plano não informado."
       },
       "limits": [
         {
-          "en": "The Mac app runs local servers; the iOS app only remote ones.",
-          "pt": "O app de Mac roda servidores locais; o de iOS, só remotos."
+          "en": "Connectors (remote) sync with Cloud Sync; local MCP servers stay on the Mac.",
+          "pt": "Conectores (remotos) sincronizam pelo Cloud Sync; servidores MCP locais ficam no Mac."
         },
         {
-          "en": "The Mac config doesn't sync between devices.",
-          "pt": "A configuração do Mac não sincroniza entre aparelhos."
+          "en": "The iOS app only runs remote servers.",
+          "pt": "O app de iOS só roda servidores remotos."
         }
       ],
       "methods": [
         {
+          "id": "connector",
+          "kind": "steps",
+          "transport": "http",
+          "primary": true,
+          "label": {
+            "en": "Custom connector (Mac)",
+            "pt": "Conector personalizado (Mac)"
+          },
+          "steps": [
+            {
+              "en": "Open **Settings › Connectors** and click **+**.",
+              "pt": "Abra **Settings › Connectors** e clique em **+**."
+            },
+            {
+              "en": "Enter **{{displayName}}** as the Name and the server URL above as the **Endpoint URL**.",
+              "pt": "Coloque **{{displayName}}** em Name e a URL do servidor acima em **Endpoint URL**."
+            },
+            {
+              "en": "Under **Authentication**, choose {{#oauth}}**OAuth (browser)** and sign in{{/oauth}}{{^oauth}}{{#hasHeaders}}**Custom headers** and add the headers above{{/hasHeaders}}{{^hasHeaders}}**No authentication**{{/hasHeaders}}{{/oauth}}, then click **Save & Connect**.",
+              "pt": "Em **Authentication**, escolha {{#oauth}}**OAuth (browser)** e faça login{{/oauth}}{{^oauth}}{{#hasHeaders}}**Custom headers** e adicione os headers acima{{/hasHeaders}}{{^hasHeaders}}**No authentication**{{/hasHeaders}}{{/oauth}} e clique em **Save & Connect**."
+            }
+          ]
+        },
+        {
           "id": "config",
           "kind": "config",
           "transport": "stdio",
-          "primary": true,
           "label": {
-            "en": "Settings → Plugins → + (Mac)",
-            "pt": "Settings → Plugins → + (Mac)"
+            "en": "Settings › MCP Servers › Edit Configuration (Mac)",
+            "pt": "Settings › MCP Servers › Edit Configuration (Mac)"
           },
           "format": "json",
           "vars": {
@@ -266,9 +439,12 @@
             }
           },
           "template": "{{cfg|pretty}}",
+          "file": {
+            "macos": "~/.boltai/mcp.json"
+          },
           "note": {
-            "en": "Or **… → Import from Cursor / Claude** if you already set it up there.",
-            "pt": "Ou **… → Import from Cursor / Claude** se você já configurou lá."
+            "en": "Click **Save** when done. Or open the **⋯** menu next to Local MCP Servers and choose **Import from Cursor** or **Import from Claude Desktop**.",
+            "pt": "Clique em **Save** no fim. Ou abra o menu **⋯** ao lado de Local MCP Servers e escolha **Import from Cursor** ou **Import from Claude Desktop**."
           }
         },
         {
@@ -289,17 +465,23 @@
       ],
       "sources": [
         {
-          "url": "https://docs.boltai.com/docs/plugins/mcp-servers.md",
-          "checked": "2026-11-08",
-          "title": "BoltAI: MCP servers"
+          "url": "https://help.boltai.com/en/articles/3595143-mcp-servers-and-connectors",
+          "checked": "2026-12-07",
+          "title": "BoltAI: MCP servers and connectors",
+          "quote": "Local servers are listed in the file ~/.boltai/mcp.json"
         },
         {
-          "url": "https://docs.boltai.com/docs/boltai-mobile/mcp-servers.md",
-          "checked": "2026-11-08",
+          "url": "https://help.boltai.com/en/articles/9818243-whats-new-in-boltai-3",
+          "checked": "2026-12-07",
+          "title": "What's new in BoltAI 3"
+        },
+        {
+          "url": "https://boltai.com/docs/boltai-mobile/mcp-servers.md",
+          "checked": "2026-12-07",
           "title": "BoltAI mobile: MCP servers"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "low"
     },
     {
@@ -323,13 +505,13 @@
         "pkce": true,
         "headers": false,
         "note": {
-          "en": "OAuth 2.1 with DCR or CIMD and PKCE, or no auth. Ask for `offline_access` so people don't have to sign in again when the token expires.",
-          "pt": "OAuth 2.1 com DCR ou CIMD e PKCE, ou sem login. Peça `offline_access` para a pessoa não ter de entrar de novo quando o token vence."
+          "en": "OAuth 2.1 with CIMD (preferred) or DCR and PKCE S256, or no auth. No static API keys or custom headers. Ask for `offline_access` so people don't have to sign in again when the token expires.",
+          "pt": "OAuth 2.1 com CIMD (preferido) ou DCR e PKCE S256, ou sem login. Sem chave de API fixa nem cabeçalhos próprios. Peça `offline_access` para a pessoa não ter de entrar de novo quando o token vence."
         }
       },
       "plans": {
-        "en": "Documented for Business, Enterprise and Edu on the web (admins and owners, or members with the plugin permission). Plus and Pro availability varies; check in your account.",
-        "pt": "Documentado para Business, Enterprise e Edu na web (admins e donos, ou membros com a permissão de plugins). Para Plus e Pro varia; confira na sua conta."
+        "en": "Full MCP on Business, Enterprise and Edu (admins and owners, or members granted **Create plugins with MCPs**). Pro can connect custom servers with read/fetch permissions only. Web only, not mobile. Plus isn't documented.",
+        "pt": "MCP completo em Business, Enterprise e Edu (admins e donos, ou membros com a permissão **Create plugins with MCPs**). No Pro dá para conectar servidores próprios só com permissão de leitura/busca. Só na web, não no celular. Plus não é documentado."
       },
       "limits": [
         {
@@ -381,8 +563,8 @@
               "pt": "Nome: **{{displayName}}**. Conexão: cole a URL do servidor acima."
             },
             {
-              "en": "Authentication: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}None{{/oauth}}**. Confirm the risk notice and click **Create**.",
-              "pt": "Autenticação: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}Nenhuma{{/oauth}}**. Confirme o aviso e clique em **Criar**."
+              "en": "Authentication: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}None{{/oauth}}**. Check **I understand and want to continue** and click **Create as a plugin**.",
+              "pt": "Autenticação: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}Nenhuma{{/oauth}}**. Marque **I understand and want to continue** e clique em **Create as a plugin**."
             },
             {
               "en": "In a new chat, type **@** and pick **{{displayName}}**.",
@@ -390,36 +572,36 @@
             }
           ],
           "note": {
-            "en": "On older accounts the path is **Settings → Apps → Advanced → Developer mode → Create**.",
-            "pt": "Em contas antigas o caminho é **Configurações → Apps → Avançado → Modo desenvolvedor → Criar**."
+            "en": "Developer mode isn't needed. The older flow is **Apps → Create**, then **Scan Tools** → **Create**.",
+            "pt": "Não precisa do modo desenvolvedor. O fluxo antigo é **Apps → Create**, depois **Scan Tools** → **Create**."
           }
         }
       ],
       "sources": [
         {
           "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connecting custom MCP servers in ChatGPT"
         },
         {
           "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connect a plugin to ChatGPT"
         },
         {
           "url": "https://developers.openai.com/plugins/build/auth",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Plugin authentication"
         },
         {
           "url": "https://developers.openai.com/plugins/deploy/submission",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Submit a plugin"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium",
-      "notes": "2026: Apps/connectors became Plugins (chatgpt.com/plugins). No documented prefill parameters. Plus/Pro availability unverified."
+      "notes": "2026: Apps/connectors became Plugins (chatgpt.com/plugins). No documented prefill parameters. Plus availability undocumented; query-string 424 limit not re-confirmed 2026-12-07. Plugins can be edited in ChatGPT since 2026-12-03 (release notes)."
     },
     {
       "id": "claude-ai",
@@ -440,24 +622,24 @@
         "dcr": true,
         "cimd": true,
         "pkce": true,
-        "headers": false,
+        "headers": true,
         "note": {
-          "en": "OAuth with Claude's published client identity (CIMD), automatic registration (DCR) or your own client ID. Static request headers are a limited beta (up to 4 headers).",
-          "pt": "OAuth com a identidade publicada do Claude (CIMD), registro automático (DCR) ou client ID próprio. Cabeçalhos fixos são um beta restrito (até 4)."
+          "en": "OAuth with Claude's published client identity (CIMD), automatic registration (DCR) or your own client ID. Up to 4 fixed request headers on every plan, alone or with OAuth: `authorization`, `x-api-key` and `x-auth-token` always work, other names need Anthropic's approval, and with OAuth you can't set `Authorization`.",
+          "pt": "OAuth com a identidade publicada do Claude (CIMD), registro automático (DCR) ou client ID próprio. Até 4 cabeçalhos fixos em todos os planos, sozinhos ou com OAuth: `authorization`, `x-api-key` e `x-auth-token` sempre funcionam, outros nomes precisam de aprovação da Anthropic, e com OAuth não dá para definir `Authorization`."
         }
       },
       "plans": {
-        "en": "All plans. Free allows one custom connector. On Team and Enterprise only owners add connectors; members then connect.",
-        "pt": "Todos os planos. O gratuito permite um conector personalizado. Em Team e Enterprise só os donos adicionam; os membros depois conectam."
+        "en": "All plans (Free, Pro, Max, Ultra, Team, Enterprise). Free allows one custom connector. On Team and Enterprise owners add connectors (on Enterprise, also members whose custom role manages libraries); members then connect.",
+        "pt": "Todos os planos (Free, Pro, Max, Ultra, Team, Enterprise). O gratuito permite um conector personalizado. Em Team e Enterprise os donos adicionam (no Enterprise, também membros com papel personalizado que gerencia bibliotecas); os membros depois conectam."
       },
       "limits": [
         {
-          "en": "Remote only: Claude connects from Anthropic's cloud, so the server must be reachable from the internet (no localhost or VPN).",
-          "pt": "Só remoto: o Claude conecta a partir da nuvem da Anthropic, então o servidor precisa estar acessível pela internet (sem localhost nem VPN)."
+          "en": "Remote only: Claude connects from Anthropic's cloud on port 443, so the server must be reachable from the internet (no localhost, VPN or other ports).",
+          "pt": "Só remoto: o Claude conecta a partir da nuvem da Anthropic pela porta 443, então o servidor precisa estar acessível pela internet (sem localhost, VPN nem outras portas)."
         },
         {
-          "en": "A connector can't be edited. To change the URL or the sign-in, remove it and add it again.",
-          "pt": "Um conector não pode ser editado. Para mudar a URL ou o login, remova e adicione de novo."
+          "en": "A connector can't be edited. To change the URL, the sign-in or the headers, remove it and add it again.",
+          "pt": "Um conector não pode ser editado. Para mudar a URL, o login ou os cabeçalhos, remova e adicione de novo."
         },
         {
           "en": "Connectors added on the web also show up in Claude Desktop, the mobile apps and Claude Code.",
@@ -468,8 +650,8 @@
           "pt": "Não coloque query string na URL do MCP (`/mcp?x=1`): o conector falha com erro de conexão."
         },
         {
-          "en": "For servers that need an API key, a per-user URL with the key in the path (`/mcp/<key>`) works where headers don't.",
-          "pt": "Para servidores que pedem chave, uma URL por pessoa com a chave no caminho (`/mcp/<chave>`) funciona onde cabeçalhos não funcionam."
+          "en": "Request headers are one shared credential (on Team and Enterprise the whole organization uses it). For a per-user key, use OAuth or a per-user URL with the key in the path (`/mcp/<key>`).",
+          "pt": "Cabeçalhos fixos são uma credencial compartilhada (em Team e Enterprise a organização inteira usa a mesma). Para chave por pessoa, use OAuth ou uma URL por pessoa com a chave no caminho (`/mcp/<chave>`)."
         }
       ],
       "methods": [
@@ -477,7 +659,6 @@
           "id": "add-link",
           "kind": "link",
           "transport": "http",
-          "headers": false,
           "primary": true,
           "label": {
             "en": "Add to Claude",
@@ -485,32 +666,31 @@
           },
           "template": "https://claude.ai/new?modal=add-custom-connector&connectorName={{displayName|uri}}&connectorUrl={{url|uri}}#customize/connectors",
           "note": {
-            "en": "Opens Claude's Add custom connector window with the name and URL filled in. Click **Add**, then **Connect**.",
-            "pt": "Abre a janela Adicionar conector personalizado do Claude com nome e URL preenchidos. Clique em **Adicionar** e depois em **Conectar**."
+            "en": "Opens Claude's Add custom connector window with the name and URL filled in. Click **Continue** if shown, {{#hasHeaders}}add {{#headerLines}}`{{.}}` {{/headerLines}}under **Request headers** (or **Advanced**), {{/hasHeaders}}then **Add** and **Connect**.",
+            "pt": "Abre a janela Adicionar conector personalizado do Claude com nome e URL preenchidos. Clique em **Continuar** se aparecer, {{#hasHeaders}}adicione {{#headerLines}}`{{.}}` {{/headerLines}}em **Request headers** (ou **Advanced**), {{/hasHeaders}}depois em **Adicionar** e **Conectar**."
           },
           "oneClick": true,
           "short": {
-            "en": "Click **Add**, then **Connect**.",
-            "pt": "Clique em **Adicionar** e depois em **Conectar**."
+            "en": "{{#hasHeaders}}Add the headers under **Request headers**, then click{{/hasHeaders}}{{^hasHeaders}}Click{{/hasHeaders}} **Add**, then **Connect**.",
+            "pt": "{{#hasHeaders}}Adicione os cabeçalhos em **Request headers** e clique em{{/hasHeaders}}{{^hasHeaders}}Clique em{{/hasHeaders}} **Adicionar** e depois em **Conectar**."
           }
         },
         {
           "id": "steps",
           "kind": "steps",
           "transport": "http",
-          "headers": false,
           "label": {
             "en": "Or by hand",
             "pt": "Ou à mão"
           },
           "steps": [
             {
-              "en": "In Claude, open **Customize → Connectors** and click **+ → Add custom connector**.",
-              "pt": "No Claude, abra **Personalizar → Conectores** e clique em **+ → Adicionar conector personalizado**."
+              "en": "In Claude, open **Customize → Connectors** and click **Add → Add custom connector**.",
+              "pt": "No Claude, abra **Personalizar → Conectores** e clique em **Adicionar → Adicionar conector personalizado**."
             },
             {
-              "en": "Name: **{{displayName}}**. URL: the server URL above.",
-              "pt": "Nome: **{{displayName}}**. URL: a URL do servidor acima."
+              "en": "URL: the server URL above. Name: **{{displayName}}**. Click **Continue** if shown.{{#hasHeaders}} Add {{#headerLines}}`{{.}}` {{/headerLines}}under **Request headers** (or **Advanced**).{{/hasHeaders}}",
+              "pt": "URL: a URL do servidor acima. Nome: **{{displayName}}**. Clique em **Continuar** se aparecer.{{#hasHeaders}} Adicione {{#headerLines}}`{{.}}` {{/headerLines}}em **Request headers** (ou **Advanced**).{{/hasHeaders}}"
             },
             {
               "en": "Click **Add**, then **Connect**{{#oauth}} and sign in{{/oauth}}.",
@@ -522,17 +702,17 @@
       "sources": [
         {
           "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Get started with custom connectors using remote MCP"
         },
         {
           "url": "https://claude.com/docs/connectors/building/authentication",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connectors: authentication"
         },
         {
           "url": "https://claude.com/docs/connectors/custom/add-unlisted",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Add an unlisted connector"
         },
         {
@@ -541,9 +721,9 @@
           "title": "Dilligence README (add-custom-connector link used in production)"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high",
-      "notes": "The modal/connectorName/connectorUrl parameters are undocumented but used in production (Dilligence, 2026-11). Directory submissions: claude.ai/directory/manage (paid plan)."
+      "notes": "The modal/connectorName/connectorUrl parameters are undocumented but used in production (Dilligence, 2026-11). Directory submissions: claude.ai/directory/manage (paid plan). 2026-12: request headers left beta (all plans, up to 4; custom header names need Anthropic approval)."
     },
     {
       "id": "claude-code",
@@ -575,16 +755,20 @@
       },
       "limits": [
         {
-          "en": "Tool output is capped at 25,000 tokens by default (`MAX_MCP_OUTPUT_TOKENS`).",
-          "pt": "A saída de cada ferramenta tem limite de 25.000 tokens por padrão (`MAX_MCP_OUTPUT_TOKENS`)."
+          "en": "Tool output is capped at 25,000 tokens by default (`MAX_MCP_OUTPUT_TOKENS`); text results over 50,000 characters are saved to a file.",
+          "pt": "A saída de cada ferramenta tem limite de 25.000 tokens por padrão (`MAX_MCP_OUTPUT_TOKENS`); resultados de texto acima de 50.000 caracteres são salvos em arquivo."
         },
         {
-          "en": "Headless runs (`claude -p`, Agent SDK) can't do the OAuth sign-in; sign in once interactively.",
-          "pt": "Execuções sem tela (`claude -p`, Agent SDK) não fazem o login OAuth; entre uma vez no modo interativo."
+          "en": "Headless runs (`claude -p`, Agent SDK) can't do the OAuth sign-in; sign in once interactively or with `claude mcp login <name>`.",
+          "pt": "Execuções sem tela (`claude -p`, Agent SDK) não fazem o login OAuth; entre uma vez no modo interativo ou com `claude mcp login <nome>`."
         },
         {
           "en": "`--scope user` makes the server available in every project; the default `local` scope is only the current folder.",
           "pt": "`--scope user` deixa o servidor em todos os projetos; o escopo padrão `local` vale só para a pasta atual."
+        },
+        {
+          "en": "`claude mcp add --web <name> <url>` adds a remote server as a claude.ai connector instead (paid plans; v2.1.330+, Team and Enterprise v2.1.332+).",
+          "pt": "`claude mcp add --web <nome> <url>` adiciona um servidor remoto como conector do claude.ai (planos pagos; v2.1.330+, Team e Enterprise v2.1.332+)."
         }
       ],
       "methods": [
@@ -643,7 +827,7 @@
       "sources": [
         {
           "url": "https://code.claude.com/docs/en/mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connect Claude Code to tools via MCP",
           "quote": "Claude Code also supports servers that use a Client ID Metadata Document (CIMD) instead of Dynamic Client Registration"
         },
@@ -651,9 +835,14 @@
           "url": "https://code.claude.com/docs/en/plugin-marketplaces",
           "checked": "2026-11-08",
           "title": "Plugin marketplaces"
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+          "checked": "2026-12-07",
+          "title": "Claude Code changelog (2.1.335 adds claude mcp add --web)"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high",
       "notes": "Plugins: /plugin marketplace add owner/repo, /plugin install name@marketplace (servers in .mcp.json of the plugin). SSE deprecated; --transport http falls back to SSE."
     },
@@ -675,10 +864,10 @@
         "dcr": true,
         "cimd": true,
         "pkce": true,
-        "headers": false,
+        "headers": true,
         "note": {
-          "en": "Remote servers are added as Claude connectors (OAuth). Local servers run from the config file or a .mcpb extension.",
-          "pt": "Servidores remotos entram como conectores do Claude (OAuth). Locais rodam pelo arquivo de configuração ou por uma extensão .mcpb."
+          "en": "Remote servers are added as Claude connectors: OAuth (CIMD, DCR or your own client) and/or up to 4 fixed request headers. Local servers run from the config file or a .mcpb extension.",
+          "pt": "Servidores remotos entram como conectores do Claude: OAuth (CIMD, DCR ou client próprio) e/ou até 4 cabeçalhos fixos. Locais rodam pelo arquivo de configuração ou por uma extensão .mcpb."
         }
       },
       "plans": {
@@ -699,8 +888,8 @@
           "pt": "Instalações pela Microsoft Store (MSIX) podem guardar o arquivo em `%LOCALAPPDATA%\\Packages\\<pacote do Claude>\\LocalCache\\Roaming\\Claude\\`."
         },
         {
-          "en": "Ship local servers as a one-click `.mcpb` extension: `npx @anthropic-ai/mcpb init` then `mcpb pack`.",
-          "pt": "Distribua servidores locais como extensão `.mcpb` de um clique: `npx @anthropic-ai/mcpb init` e depois `mcpb pack`."
+          "en": "Ship local servers as a one-click `.mcpb` extension (`npm install -g @anthropic-ai/mcpb`, `mcpb init`, `mcpb pack`). People install it under **Settings → Desktop app → Extensions → Manage** (older builds: **Settings → Extensions**).",
+          "pt": "Distribua servidores locais como extensão `.mcpb` de um clique (`npm install -g @anthropic-ai/mcpb`, `mcpb init`, `mcpb pack`). A pessoa instala em **Configurações → App para desktop → Extensões → Gerenciar** (versões antigas: **Configurações → Extensões**)."
         }
       ],
       "methods": [
@@ -708,7 +897,6 @@
           "id": "connector-link",
           "kind": "link",
           "transport": "http",
-          "headers": false,
           "primary": true,
           "label": {
             "en": "Add to Claude",
@@ -716,13 +904,13 @@
           },
           "template": "https://claude.ai/new?modal=add-custom-connector&connectorName={{displayName|uri}}&connectorUrl={{url|uri}}#customize/connectors",
           "note": {
-            "en": "Remote servers are Claude connectors: add it once and it shows up in Claude Desktop too.",
-            "pt": "Servidores remotos são conectores do Claude: adicione uma vez e ele aparece também no Claude Desktop."
+            "en": "Remote servers are Claude connectors: add it once and it shows up in Claude Desktop too.{{#hasHeaders}} Add {{#headerLines}}`{{.}}` {{/headerLines}}under **Request headers** (or **Advanced**).{{/hasHeaders}}",
+            "pt": "Servidores remotos são conectores do Claude: adicione uma vez e ele aparece também no Claude Desktop.{{#hasHeaders}} Adicione {{#headerLines}}`{{.}}` {{/headerLines}}em **Request headers** (ou **Advanced**).{{/hasHeaders}}"
           },
           "oneClick": true,
           "short": {
-            "en": "Click **Add**, then **Connect**.",
-            "pt": "Clique em **Adicionar** e depois em **Conectar**."
+            "en": "{{#hasHeaders}}Add the headers under **Request headers**, then click{{/hasHeaders}}{{^hasHeaders}}Click{{/hasHeaders}} **Add**, then **Connect**.",
+            "pt": "{{#hasHeaders}}Adicione os cabeçalhos em **Request headers** e clique em{{/hasHeaders}}{{^hasHeaders}}Clique em{{/hasHeaders}} **Adicionar** e depois em **Conectar**."
           }
         },
         {
@@ -757,26 +945,31 @@
       "sources": [
         {
           "url": "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Getting started with local MCP servers on Claude Desktop"
         },
         {
           "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connect to local MCP servers"
         },
         {
           "url": "https://github.com/modelcontextprotocol/mcpb",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "MCP Bundles (.mcpb)"
         },
         {
           "url": "https://github.com/anthropics/claude-code/issues/67843",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "MSIX config path issue"
+        },
+        {
+          "url": "https://claude.com/docs/connectors/custom/add-unlisted",
+          "checked": "2026-12-07",
+          "title": "Add an unlisted connector (request headers, desktop extensions)"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high"
     },
     {
@@ -851,27 +1044,31 @@
             "macos": "~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
             "windows": "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json",
             "linux": "~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json"
+          },
+          "note": {
+            "en": "Cline CLI uses `~/.cline/data/settings/cline_mcp_settings.json` (override with `CLINE_MCP_SETTINGS_PATH`).",
+            "pt": "O Cline CLI usa `~/.cline/data/settings/cline_mcp_settings.json` (dá para trocar com `CLINE_MCP_SETTINGS_PATH`)."
           }
         }
       ],
       "sources": [
         {
           "url": "https://docs.cline.bot/mcp/mcp-overview",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Cline MCP overview"
         },
         {
           "url": "https://github.com/cline/mcp-marketplace",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Cline MCP marketplace"
         },
         {
           "url": "https://docs.cline.bot/enterprise-solutions/configuration/infrastructure-configuration/control-other-cline-features/mcp-server-controls",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "MCP server controls"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium",
       "notes": "Marketplace listing: GitHub issue in cline/mcp-marketplace with repo, 400x400 logo; Cline installs by reading README.md or llms-install.md."
     },
@@ -882,7 +1079,7 @@
       "category": "cli",
       "color": "#10a37f",
       "homepage": "https://developers.openai.com/codex",
-      "docs": "https://developers.openai.com/codex/mcp",
+      "docs": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
       "transports": {
         "stdio": true,
         "http": true,
@@ -895,8 +1092,8 @@
         "pkce": true,
         "headers": true,
         "note": {
-          "en": "OAuth with `codex mcp login <name>`; bearer token from an environment variable or fixed `http_headers`.",
-          "pt": "OAuth com `codex mcp login <nome>`; token bearer por variável de ambiente ou `http_headers` fixos."
+          "en": "OAuth with `codex mcp login <name>` (CIMD when the server supports it, else DCR, or your own client with `--oauth-client-id`); bearer token from an environment variable or fixed `http_headers`.",
+          "pt": "OAuth com `codex mcp login <nome>` (CIMD quando o servidor suporta, senão DCR, ou client próprio com `--oauth-client-id`); token bearer por variável de ambiente ou `http_headers` fixos."
         }
       },
       "plans": {
@@ -964,17 +1161,22 @@
       ],
       "sources": [
         {
-          "url": "https://developers.openai.com/codex/mcp",
-          "checked": "2026-11-08",
-          "title": "Codex: Model Context Protocol"
+          "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+          "checked": "2026-12-07",
+          "title": "Codex: Model Context Protocol (moved from developers.openai.com/codex/mcp)"
         },
         {
-          "url": "https://developers.openai.com/codex/config-reference",
-          "checked": "2026-11-08",
-          "title": "Codex configuration reference"
+          "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+          "checked": "2026-12-07",
+          "title": "Codex configuration reference (moved from developers.openai.com/codex/config-reference)"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/changelog",
+          "checked": "2026-12-07",
+          "title": "Codex changelog"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high",
       "notes": "Plugins: codex plugin marketplace add <repo>; codex plugin add <plugin>@<marketplace> (.codex-plugin/plugin.json + .mcp.json)."
     },
@@ -996,7 +1198,7 @@
         "dcr": null,
         "cimd": null,
         "pkce": null,
-        "headers": null
+        "headers": true
       },
       "plans": {
         "en": "Open source; local config needs no plan.",
@@ -1008,8 +1210,8 @@
           "pt": "MCP só funciona no modo Agent."
         },
         {
-          "en": "Auth for remote servers isn't documented.",
-          "pt": "O login de servidores remotos não está documentado."
+          "en": "Headers go in `requestOptions.headers`; OAuth for remote servers isn't documented.",
+          "pt": "Headers vão em `requestOptions.headers`; OAuth de servidores remotos não está documentado."
         }
       ],
       "methods": [
@@ -1023,7 +1225,7 @@
             "pt": "Salve como bloco no projeto"
           },
           "format": "yaml",
-          "template": "name: {{displayName|yaml}}\nversion: 0.0.1\nschema: v1\nmcpServers:\n  - name: {{name|yaml}}\n{{#isRemote}}    type: {{#sse}}sse{{/sse}}{{^sse}}streamable-http{{/sse}}\n    url: {{url|yaml}}\n{{/isRemote}}{{^isRemote}}    type: stdio\n    command: {{command|yaml}}\n    args: {{args|json}}\n{{#hasEnv}}    env:\n{{#envList}}      {{key|yaml}}: {{value|yaml}}\n{{/envList}}{{/hasEnv}}{{/isRemote}}",
+          "template": "name: {{displayName|yaml}}\nversion: 0.0.1\nschema: v1\nmcpServers:\n  - name: {{name|yaml}}\n{{#isRemote}}    type: {{#sse}}sse{{/sse}}{{^sse}}streamable-http{{/sse}}\n    url: {{url|yaml}}\n{{#hasHeaders}}    requestOptions:\n      headers:\n{{#headerList}}        {{key|yaml}}: {{value|yaml}}\n{{/headerList}}{{/hasHeaders}}{{/isRemote}}{{^isRemote}}    type: stdio\n    command: {{command|yaml}}\n    args: {{args|json}}\n{{#hasEnv}}    env:\n{{#envList}}      {{key|yaml}}: {{value|yaml}}\n{{/envList}}{{/hasEnv}}{{/isRemote}}",
           "file": {
             "any": ".continue/mcpServers/{{name|slug}}.yaml"
           }
@@ -1032,11 +1234,17 @@
       "sources": [
         {
           "url": "https://docs.continue.dev/customize/deep-dives/mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Continue: MCP"
+        },
+        {
+          "url": "https://docs.continue.dev/reference",
+          "checked": "2026-12-07",
+          "title": "Continue config.yaml reference",
+          "quote": "Optional request options for sse and streamable-http servers. Same format as model requestOptions"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "low"
     },
     {
@@ -1053,11 +1261,15 @@
         "sse": true
       },
       "auth": {
-        "oauth": null,
-        "dcr": null,
-        "cimd": null,
+        "oauth": true,
+        "dcr": true,
+        "cimd": true,
         "pkce": null,
-        "headers": true
+        "headers": true,
+        "note": {
+          "en": "The CLI signs in to OAuth servers itself (DCR or CIMD) and refreshes tokens; static client IDs and secrets can be set too. The docs page doesn't cover OAuth yet; the changelog does.",
+          "pt": "O CLI faz o login OAuth sozinho (DCR ou CIMD) e renova os tokens; também aceita client ID e secret fixos. A página de docs ainda não fala de OAuth; o changelog fala."
+        }
       },
       "plans": {
         "en": "Any Copilot plan. Organization policies (MCP registry and allowlist) can limit which servers run.",
@@ -1123,16 +1335,22 @@
       "sources": [
         {
           "url": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Add MCP servers to Copilot CLI"
         },
         {
           "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/extend-coding-agent-with-mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Extend the Copilot cloud agent with MCP"
+        },
+        {
+          "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+          "checked": "2026-12-07",
+          "title": "GitHub Copilot CLI changelog",
+          "quote": "Add Client ID Metadata Document (CIMD) support for MCP OAuth sign-in"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high"
     },
     {
@@ -1172,6 +1390,10 @@
         {
           "en": "The consumer Microsoft Copilot app has no documented way to add custom MCP servers.",
           "pt": "O app Microsoft Copilot para consumidor não tem jeito documentado de adicionar MCP próprio."
+        },
+        {
+          "en": "On Microsoft Copilot harness agents, only a limited number of MCP servers run in the same turn; extra servers are skipped.",
+          "pt": "Em agentes do harness do Microsoft Copilot, só um número limitado de servidores MCP roda no mesmo turno; os excedentes são ignorados."
         }
       ],
       "methods": [
@@ -1196,6 +1418,10 @@
             {
               "en": "Authentication: **{{#oauth}}OAuth 2.0{{/oauth}}{{^oauth}}{{#hasHeaders}}API key{{/hasHeaders}}{{^hasHeaders}}None{{/hasHeaders}}{{/oauth}}** → **Create**, then create a connection and **Add to agent**.",
               "pt": "Autenticação: **{{#oauth}}OAuth 2.0{{/oauth}}{{^oauth}}{{#hasHeaders}}API key{{/hasHeaders}}{{^hasHeaders}}None{{/hasHeaders}}{{/oauth}}** → **Create**, depois crie a conexão e clique em **Add to agent**."
+            },
+            {
+              "en": "Agent on the new Microsoft Copilot harness (preview)? Use **Build → Tools → Add tool → Add → Model Context Protocol (MCP)**, fill Name, Description, Server URL and Authentication, then **Add** and **Save**.",
+              "pt": "Agente no novo harness do Microsoft Copilot (preview)? Use **Build → Tools → Add tool → Add → Model Context Protocol (MCP)**, preencha Name, Description, Server URL e Authentication, depois **Add** e **Save**."
             }
           ]
         }
@@ -1203,26 +1429,31 @@
       "sources": [
         {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Add an existing MCP server to an agent"
         },
         {
           "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Extend your agent with MCP"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-mcp-server",
+          "checked": "2026-12-07",
+          "title": "Copilot Studio: add an MCP server (Microsoft Copilot harness, preview)"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
       "id": "cursor",
-      "name": "Cursor",
+      "name": "Cursor (Grok Build)",
       "vendor": "Anysphere",
       "category": "ide",
       "color": "#111111",
       "homepage": "https://cursor.com",
-      "docs": "https://cursor.com/docs/context/mcp",
+      "docs": "https://docs.grok.com/build/agents-window/mcp",
       "transports": {
         "stdio": true,
         "http": true,
@@ -1245,12 +1476,12 @@
       },
       "limits": [
         {
-          "en": "Install links are capped at 10,000 characters.",
-          "pt": "Links de instalação têm limite de 10.000 caracteres."
+          "en": "Install links are capped at 10,000 characters. The app is now called Grok Build but still uses `cursor://` links and `~/.cursor/` paths.",
+          "pt": "Links de instalação têm limite de 10.000 caracteres. O app agora se chama Grok Build, mas continua usando links `cursor://` e caminhos `~/.cursor/`."
         },
         {
-          "en": "Cloud Agents keep MCP sign-ins separate from the desktop app.",
-          "pt": "Os Cloud Agents têm login de MCP separado do app."
+          "en": "Cloud Agents don't read `~/.cursor/mcp.json` and keep MCP sign-ins separate from the desktop app.",
+          "pt": "Os Cloud Agents não leem o `~/.cursor/mcp.json` e têm login de MCP separado do app."
         }
       ],
       "methods": [
@@ -1301,28 +1532,149 @@
       ],
       "sources": [
         {
-          "url": "https://cursor.com/docs/context/mcp/install-links",
-          "checked": "2026-11-08",
-          "title": "Cursor MCP install links"
+          "url": "https://docs.grok.com/build/agents-window/mcp/install-links",
+          "checked": "2026-12-07",
+          "title": "Grok Build (Cursor) MCP install links (moved from cursor.com/docs/context/mcp/install-links)"
         },
         {
-          "url": "https://cursor.com/docs/context/mcp",
-          "checked": "2026-11-08",
-          "title": "Cursor MCP"
+          "url": "https://docs.grok.com/build/agents-window/mcp",
+          "checked": "2026-12-07",
+          "title": "Grok Build (Cursor) MCP (moved from cursor.com/docs/context/mcp)"
         },
         {
-          "url": "https://cursor.com/docs/integrations/deeplinks",
-          "checked": "2026-11-08",
-          "title": "Cursor deeplinks"
+          "url": "https://docs.grok.com/build/agents-window/reference/deeplinks",
+          "checked": "2026-12-07",
+          "title": "Grok Build (Cursor) deeplinks",
+          "quote": "Grok Build registers the `cursor://` URL scheme, and the handler id is `anysphere.cursor-deeplink`."
         },
         {
-          "url": "https://forum.cursor.com/t/mcp-oauth-cimd-support-plans-and-timelines/148096/2",
-          "checked": "2026-11-08",
-          "title": "CIMD support (forum)"
+          "url": "https://forum.cursor.com/t/mcp-oauth-cimd-support-plans-and-timelines/148096",
+          "checked": "2026-12-07",
+          "title": "CIMD support (forum; no staff update since 2026-05)"
+        },
+        {
+          "url": "https://cursor.com/changelog",
+          "checked": "2026-12-07",
+          "title": "Changelog (\"Cursor is now Grok Build\" banner)"
         }
       ],
-      "verified": "2026-11-08",
-      "confidence": "high"
+      "verified": "2026-12-07",
+      "confidence": "medium",
+      "notes": "2026-12: Cursor rebranded to Grok Build; docs moved to docs.grok.com (this entry is the desktop Agents Window; the terminal app is the separate grok-build entry). Deeplink scheme and ~/.cursor paths unchanged. The https://cursor.com/install-mcp web link still returns 200 but is no longer documented (confidence lowered). Vendor after the rebrand not confirmed."
+    },
+    {
+      "id": "factory-droid",
+      "name": "Factory Droid",
+      "vendor": "Factory",
+      "category": "cli",
+      "color": "#ef6f2e",
+      "homepage": "https://factory.ai",
+      "docs": "https://docs.factory.com/harness/mcp",
+      "transports": {
+        "stdio": true,
+        "http": true,
+        "sse": true
+      },
+      "auth": {
+        "oauth": true,
+        "dcr": true,
+        "cimd": true,
+        "pkce": null,
+        "headers": true,
+        "note": {
+          "en": "OAuth by default (DCR, or Factory's client metadata when the server supports CIMD); sign in with `droid mcp auth` or `/mcp`. `--no-oauth` for header or API-key servers.",
+          "pt": "OAuth por padrão (DCR, ou os metadados de cliente da Factory quando o servidor aceita CIMD); o login é com `droid mcp auth` ou `/mcp`. `--no-oauth` para servidores com header ou chave de API."
+        }
+      },
+      "plans": {
+        "en": "Needs a Factory account (`/login` or `FACTORY_API_KEY`); the docs don't tie MCP to a plan.",
+        "pt": "Pede uma conta da Factory (`/login` ou `FACTORY_API_KEY`); a documentação não liga MCP a um plano."
+      },
+      "limits": [
+        {
+          "en": "`droid mcp add` and the registry always write the user config; a project's `.factory/mcp.json` is edited by hand.",
+          "pt": "O `droid mcp add` e o registro sempre gravam na configuração do usuário; o `.factory/mcp.json` do projeto é editado à mão."
+        },
+        {
+          "en": "`${NAME}` expands only in `env`, `headers` and the OAuth client id/secret; an unset variable makes that server fail.",
+          "pt": "`${NOME}` só é expandido em `env`, `headers` e no client id/secret do OAuth; uma variável vazia faz o servidor falhar."
+        },
+        {
+          "en": "Connect timeout: 10 s for HTTP/SSE, 30 s for stdio (`connectTimeout`).",
+          "pt": "Tempo para conectar: 10 s em HTTP/SSE e 30 s em stdio (`connectTimeout`)."
+        }
+      ],
+      "methods": [
+        {
+          "id": "cli-http",
+          "kind": "command",
+          "transport": "http",
+          "primary": true,
+          "label": {
+            "en": "Run in your terminal",
+            "pt": "Rode no terminal"
+          },
+          "template": "droid mcp add {{name|shell}} {{url|shell}} --type {{transport}}{{#headerLines}} --header {{.|shell}}{{/headerLines}}{{^oauth}}{{#hasHeaders}} --no-oauth{{/hasHeaders}}{{/oauth}}{{#oauth}}\ndroid mcp auth{{/oauth}}"
+        },
+        {
+          "id": "cli-stdio",
+          "kind": "command",
+          "transport": "stdio",
+          "primary": true,
+          "label": {
+            "en": "Run in your terminal",
+            "pt": "Rode no terminal"
+          },
+          "vars": {
+            "cmdline": "{{commandArray|shell}}"
+          },
+          "template": "droid mcp add {{name|shell}} {{cmdline|shell}}{{#envPairs}} --env {{.|shell}}{{/envPairs}}"
+        },
+        {
+          "id": "config",
+          "kind": "config",
+          "transport": "both",
+          "label": {
+            "en": "Or in mcp.json",
+            "pt": "Ou no mcp.json"
+          },
+          "format": "json",
+          "vars": {
+            "d": {
+              "type": "{{#isRemote}}{{#sse}}sse{{/sse}}{{^sse}}http{{/sse}}{{/isRemote}}",
+              "...": "{{entry}}"
+            },
+            "cfg": {
+              "mcpServers": {
+                "{{name}}": "{{d}}"
+              }
+            }
+          },
+          "template": "{{cfg|pretty}}",
+          "file": {
+            "any": "~/.factory/mcp.json"
+          },
+          "note": {
+            "en": "Droid reloads when the file changes. For the whole team, use `.factory/mcp.json` in the repo.",
+            "pt": "O Droid recarrega quando o arquivo muda. Para o time todo, use `.factory/mcp.json` no repositório."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.factory.com/harness/mcp",
+          "checked": "2026-12-07",
+          "title": "Factory: Model Context Protocol (MCP)"
+        },
+        {
+          "url": "https://docs.factory.com/droid-cli/cli-reference",
+          "checked": "2026-12-07",
+          "title": "Droid CLI reference"
+        }
+      ],
+      "verified": "2026-12-07",
+      "confidence": "high",
+      "notes": "/mcp → Add from Registry lists 40+ preconfigured servers. Org-managed settings: mcpPolicy, mcpAutonomyUrlOverrides."
     },
     {
       "id": "gemini-app",
@@ -1345,13 +1697,13 @@
         "pkce": true,
         "headers": null,
         "note": {
-          "en": "The server must offer Dynamic Client Registration; CIMD-only servers fail.",
-          "pt": "O servidor precisa oferecer Dynamic Client Registration; servidores só com CIMD falham."
+          "en": "OAuth with PKCE. The server should offer Dynamic Client Registration (a `registration_endpoint`; CIMD alone isn't enough). Without DCR, enter a client ID and secret under **Advanced features → Show more**.",
+          "pt": "OAuth com PKCE. O servidor deve oferecer Dynamic Client Registration (um `registration_endpoint`; só CIMD não basta). Sem DCR, informe client ID e secret em **Advanced features → Show more**."
         }
       },
       "plans": {
-        "en": "Personal Google accounts, 18+, in the US, in English, with Keep Activity on. Workspace has a separate path in Gemini Enterprise.",
-        "pt": "Contas Google pessoais, 18+, nos EUA, em inglês, com a Atividade ligada. O Workspace tem caminho próprio no Gemini Enterprise."
+        "en": "Personal Google accounts, 18+, in the US, in English, with History on. Not available with work or school accounts; Workspace has a separate path in Gemini Enterprise.",
+        "pt": "Contas Google pessoais, 18+, nos EUA, em inglês, com o Histórico ligado. Não funciona com contas de trabalho ou escola; o Workspace tem caminho próprio no Gemini Enterprise."
       },
       "limits": [
         {
@@ -1391,12 +1743,16 @@
           },
           "steps": [
             {
-              "en": "Add a custom app and paste the server URL above.",
-              "pt": "Adicione um app personalizado e cole a URL do servidor acima."
+              "en": "Under **Custom apps**, click **Add a custom app** (if Connected Apps isn't in Settings, look under **Personal Intelligence**).",
+              "pt": "Em **Custom apps**, clique em **Add a custom app** (se Connected Apps não aparecer em Settings, procure em **Personal Intelligence**)."
             },
             {
-              "en": "Link your account, then type **@** and pick **{{displayName}}** in a chat.",
-              "pt": "Vincule sua conta e, numa conversa, digite **@** e escolha **{{displayName}}**."
+              "en": "Paste the server URL above, click **Next** and follow the prompts to link your account.",
+              "pt": "Cole a URL do servidor acima, clique em **Next** e siga as instruções para vincular sua conta."
+            },
+            {
+              "en": "In a chat, type **@** and pick **{{displayName}}**.",
+              "pt": "Numa conversa, digite **@** e escolha **{{displayName}}**."
             }
           ]
         }
@@ -1404,23 +1760,23 @@
       "sources": [
         {
           "url": "https://support.google.com/gemini/answer/17209137",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Gemini Help: connected apps"
         },
         {
           "url": "https://developers.google.com/connected-apps/mcp/dev-mode",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connected Apps: Developer Mode"
         },
         {
           "url": "https://developers.google.com/connected-apps/mcp/oauth",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connected Apps: OAuth"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium",
-      "notes": "Exact click path inferred; help article sections were collapsed when fetched."
+      "notes": "Click path from the help article (Settings → Connected Apps → Custom apps → Add a custom app → URL → Next). The 'Activity' requirement is now worded 'History on'."
     },
     {
       "id": "gemini-cli",
@@ -1524,16 +1880,21 @@
       "sources": [
         {
           "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "MCP servers with Gemini CLI"
         },
         {
           "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/reference.md",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Gemini CLI extensions"
+        },
+        {
+          "url": "https://github.com/google-gemini/gemini-cli/releases",
+          "checked": "2026-12-07",
+          "title": "Releases v0.68.0–v0.72.1 (no MCP install changes)"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high",
       "notes": "Extensions: gemini extensions install https://github.com/<owner>/<repo> (gemini-extension.json with mcpServers)."
     },
@@ -1625,22 +1986,210 @@
       "sources": [
         {
           "url": "https://goose-docs.ai/docs/getting-started/using-extensions/",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Using extensions"
         },
         {
           "url": "https://goose-docs.ai/deeplink-generator/",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Goose deeplink generator"
         },
         {
           "url": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/guides/config-files.md",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Config files"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high"
+    },
+    {
+      "id": "grok-build",
+      "name": "Grok Build",
+      "vendor": "xAI",
+      "category": "cli",
+      "color": "#000000",
+      "homepage": "https://docs.grok.com/build",
+      "docs": "https://docs.grok.com/build/features/mcp-servers",
+      "transports": {
+        "stdio": true,
+        "http": true,
+        "sse": null
+      },
+      "auth": {
+        "oauth": true,
+        "dcr": null,
+        "cimd": null,
+        "pkce": null,
+        "headers": true,
+        "note": {
+          "en": "OAuth servers open a browser on first use (or press `i` in the TUI); tokens stay in `~/.grok/mcp_credentials.json`.",
+          "pt": "Servidores com OAuth abrem o navegador no primeiro uso (ou aperte `i` na TUI); os tokens ficam em `~/.grok/mcp_credentials.json`."
+        }
+      },
+      "plans": {
+        "en": "Anyone using Grok Build; the MCP docs don't tie it to a plan.",
+        "pt": "Qualquer pessoa que usa o Grok Build; a documentação de MCP não liga isso a um plano."
+      },
+      "limits": [
+        {
+          "en": "Also reads `~/.claude.json`, `.cursor/mcp.json` and `.mcp.json`, below `config.toml` in priority.",
+          "pt": "Também lê `~/.claude.json`, `.cursor/mcp.json` e `.mcp.json`, com prioridade menor que o `config.toml`."
+        },
+        {
+          "en": "`--scope project` writes `.grok/config.toml`; a project server replaces a user server with the same name.",
+          "pt": "`--scope project` grava em `.grok/config.toml`; um servidor do projeto substitui o do usuário com o mesmo nome."
+        },
+        {
+          "en": "Servers have 30 s to start by default (`startup_timeout_sec`).",
+          "pt": "O servidor tem 30 s para iniciar por padrão (`startup_timeout_sec`)."
+        }
+      ],
+      "methods": [
+        {
+          "id": "cli-http",
+          "kind": "command",
+          "transport": "http",
+          "sse": false,
+          "primary": true,
+          "label": {
+            "en": "Run in your terminal",
+            "pt": "Rode no terminal"
+          },
+          "template": "grok mcp add --transport http {{name|shell}} {{url|shell}}{{#headerLines}} --header {{.|shell}}{{/headerLines}}"
+        },
+        {
+          "id": "cli-stdio",
+          "kind": "command",
+          "transport": "stdio",
+          "primary": true,
+          "label": {
+            "en": "Run in your terminal",
+            "pt": "Rode no terminal"
+          },
+          "template": "grok mcp add {{name|shell}} -- {{commandArray|shell}}",
+          "note": {
+            "en": "{{#hasEnv}}Add the environment variables as `env` in config.toml (below).{{/hasEnv}}",
+            "pt": "{{#hasEnv}}Coloque as variáveis de ambiente em `env` no config.toml (abaixo).{{/hasEnv}}"
+          }
+        },
+        {
+          "id": "config",
+          "kind": "config",
+          "transport": "both",
+          "sse": false,
+          "label": {
+            "en": "Or in config.toml",
+            "pt": "Ou no config.toml"
+          },
+          "format": "toml",
+          "template": "[mcp_servers.{{name|tomlkey}}]\n{{#isRemote}}url = {{url|toml}}\n{{#hasHeaders}}headers = {{headers|toml}}\n{{/hasHeaders}}{{/isRemote}}{{^isRemote}}command = {{command|toml}}\n{{#args?}}args = {{args|toml}}\n{{/args?}}{{#hasEnv}}env = {{env|toml}}\n{{/hasEnv}}{{/isRemote}}",
+          "file": {
+            "any": "~/.grok/config.toml"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.grok.com/build/features/mcp-servers",
+          "checked": "2026-12-07",
+          "title": "Grok Build: MCP servers"
+        },
+        {
+          "url": "https://docs.grok.com/build",
+          "checked": "2026-12-07",
+          "title": "Grok Build docs"
+        }
+      ],
+      "verified": "2026-12-07",
+      "confidence": "medium",
+      "notes": "Tools are namespaced <server>__<tool>. grok mcp list|doctor [name]|remove; /mcps in a session. Docs cover the terminal (TUI); the desktop Agents Window isn't described."
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "vendor": "xAI",
+      "category": "chat",
+      "color": "#000000",
+      "homepage": "https://grok.com",
+      "docs": "https://docs.grok.com/grok/connectors",
+      "openUrl": "https://grok.com/connectors",
+      "transports": {
+        "stdio": false,
+        "http": true,
+        "sse": null
+      },
+      "auth": {
+        "oauth": null,
+        "dcr": null,
+        "cimd": null,
+        "pkce": null,
+        "headers": null,
+        "note": {
+          "en": "The docs only say to \"complete any required authentication\" after entering the URL; OAuth details aren't documented.",
+          "pt": "A documentação só diz para \"completar a autenticação necessária\" depois de colar a URL; os detalhes do OAuth não estão documentados."
+        }
+      },
+      "plans": {
+        "en": "Connectors are available to all Grok users. On Grok Business and Enterprise, a team admin (Team Read-Write) adds the connector in console.x.ai first.",
+        "pt": "Conectores estão disponíveis para todos os usuários do Grok. No Grok Business e Enterprise, um admin do time (Team Read-Write) adiciona o conector no console.x.ai antes."
+      },
+      "limits": [
+        {
+          "en": "Remote only: the server must be reachable over the public internet (local servers need a tunnel).",
+          "pt": "Só remoto: o servidor precisa estar acessível pela internet (servidores locais precisam de um túnel)."
+        }
+      ],
+      "methods": [
+        {
+          "id": "open",
+          "kind": "link",
+          "transport": "http",
+          "primary": true,
+          "label": {
+            "en": "Open Grok connectors",
+            "pt": "Abrir conectores do Grok"
+          },
+          "template": "https://grok.com/connectors"
+        },
+        {
+          "id": "steps",
+          "kind": "steps",
+          "transport": "http",
+          "label": {
+            "en": "Then",
+            "pt": "Depois"
+          },
+          "steps": [
+            {
+              "en": "Click **New Connector** → **Custom**.",
+              "pt": "Clique em **New Connector** → **Custom**."
+            },
+            {
+              "en": "Paste the server URL above{{#oauth}} and sign in{{/oauth}}.",
+              "pt": "Cole a URL do servidor acima{{#oauth}} e entre na sua conta{{/oauth}}."
+            }
+          ],
+          "note": {
+            "en": "Grok Business/Enterprise: an admin opens **console.x.ai → Grok Business → Connectors → + Add Connector → Other**; members then connect on grok.com/connectors.",
+            "pt": "Grok Business/Enterprise: um admin abre **console.x.ai → Grok Business → Connectors → + Add Connector → Other**; depois cada pessoa conecta em grok.com/connectors."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.grok.com/grok/connectors",
+          "checked": "2026-12-07",
+          "title": "Grok: Connectors"
+        },
+        {
+          "url": "https://docs.grok.com/grok/connector-management",
+          "checked": "2026-12-07",
+          "title": "Grok: Connector management"
+        }
+      ],
+      "verified": "2026-12-07",
+      "confidence": "medium"
     },
     {
       "id": "instinct",
@@ -1679,13 +2228,13 @@
       "sources": [
         {
           "url": "https://instinct.com",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Instinct"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium",
-      "notes": "Based on PQG's Instinct reach research (2026-10-17..20); instinct.com has only home, terms and privacy."
+      "notes": "Based on PQG's Instinct reach research (2026-10-17..20). As of 2026-12-07 instinct.com adds a login (app.instinct.com), an empty blog and invites, but still no MCP or connector docs; third-party posts claiming MCP links work are unofficial."
     },
     {
       "id": "jetbrains",
@@ -1702,19 +2251,27 @@
       },
       "auth": {
         "oauth": true,
-        "dcr": null,
-        "cimd": null,
+        "dcr": true,
+        "cimd": true,
         "pkce": null,
-        "headers": true
+        "headers": true,
+        "note": {
+          "en": "Junie tries a Client ID Metadata Document first, then Dynamic Client Registration, or uses an `oauth.clientId` you set. In Air in IDEs, click **Sign in** on the server's card.",
+          "pt": "O Junie tenta primeiro um Client ID Metadata Document, depois o registro dinâmico de cliente (DCR), ou usa um `oauth.clientId` que você definir. No Air in IDEs, clique em **Sign in** no card do servidor."
+        }
       },
       "plans": {
-        "en": "JetBrains AI access in a JetBrains IDE (AI Assistant or Junie).",
-        "pt": "Acesso ao JetBrains AI numa IDE da JetBrains (AI Assistant ou Junie)."
+        "en": "AI Assistant and Junie need JetBrains AI access. Air in IDEs (bundled since 2026.3) needs no separate license and can use your own agent providers.",
+        "pt": "AI Assistant e Junie precisam de acesso ao JetBrains AI. O Air in IDEs (incluído desde a 2026.3) não pede licença separada e pode usar seus próprios provedores de agente."
       },
       "limits": [
         {
-          "en": "AI Assistant and Junie keep separate server lists.",
-          "pt": "AI Assistant e Junie têm listas de servidores separadas."
+          "en": "AI Assistant, Junie and Air in IDEs keep separate server lists.",
+          "pt": "AI Assistant, Junie e Air in IDEs têm listas de servidores separadas."
+        },
+        {
+          "en": "Air in IDEs doesn't support SSE servers.",
+          "pt": "O Air in IDEs não aceita servidores SSE."
         },
         {
           "en": "Junie waits 60 s per request by default.",
@@ -1764,21 +2321,64 @@
             "windows": "%USERPROFILE%\\.junie\\mcp\\mcp.json",
             "linux": "~/.junie/mcp/mcp.json"
           }
+        },
+        {
+          "id": "air",
+          "kind": "config",
+          "transport": "both",
+          "sse": false,
+          "label": {
+            "en": "Air in IDEs (2026.3+)",
+            "pt": "Air in IDEs (2026.3+)"
+          },
+          "format": "json",
+          "vars": {
+            "cfg": {
+              "mcpServers": {
+                "{{name}}": "{{entry}}"
+              }
+            }
+          },
+          "template": "{{cfg|pretty}}",
+          "file": {
+            "macos": "~/.jetbrains/mcp/mcp.json",
+            "windows": "%USERPROFILE%\\.jetbrains\\mcp\\mcp.json",
+            "linux": "~/.jetbrains/mcp/mcp.json"
+          },
+          "note": {
+            "en": "Open **Settings → AI → Air → MCP Servers → Edit MCPs**, merge into `mcpServers`, save, reload the list and click **OK**.",
+            "pt": "Abra **Settings → AI → Air → MCP Servers → Edit MCPs**, junte em `mcpServers`, salve, recarregue a lista e clique em **OK**."
+          }
         }
       ],
       "sources": [
         {
           "url": "https://www.jetbrains.com/help/ai-assistant/mcp.html",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "AI Assistant: MCP"
         },
         {
           "url": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Junie MCP configuration"
+        },
+        {
+          "url": "https://www.jetbrains.com/help/air/air-in-ides-extend-agent-capabilities.html",
+          "checked": "2026-12-07",
+          "title": "Air in IDEs: connect external MCP servers"
+        },
+        {
+          "url": "https://www.jetbrains.com/help/air/air-in-ides-overview.html",
+          "checked": "2026-12-07",
+          "title": "Air in IDEs overview"
+        },
+        {
+          "url": "https://www.jetbrains.com/help/air/changelog-2026-11-08.html",
+          "checked": "2026-12-07",
+          "title": "Air changelog, November 8, 2026"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -1856,11 +2456,11 @@
       "sources": [
         {
           "url": "https://kilo.ai/docs/features/mcp/using-mcp-in-kilo-code",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Using MCP in Kilo Code"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -1883,8 +2483,8 @@
         "pkce": true,
         "headers": true,
         "note": {
-          "en": "CIMD is opt-in per server with `oauth.clientMetadataUrl`. The IDE can't use OAuth clients that need a secret; the CLI can.",
-          "pt": "CIMD é opcional por servidor com `oauth.clientMetadataUrl`. A IDE não usa clientes OAuth que exigem segredo; o CLI usa."
+          "en": "CIMD is opt-in per server with `oauth.clientMetadataUrl` (Kiro hosts its own metadata document). The IDE can't use OAuth clients that need a secret; the CLI can. Kiro Web and Mobile ignore the OAuth settings and use headers or Powers.",
+          "pt": "CIMD é opcional por servidor com `oauth.clientMetadataUrl` (o Kiro hospeda o próprio documento de metadados). A IDE não usa clientes OAuth que exigem segredo; o CLI usa. Kiro Web e Mobile ignoram as opções de OAuth e usam headers ou Powers."
         }
       },
       "plans": {
@@ -1903,10 +2503,30 @@
       ],
       "methods": [
         {
+          "id": "link",
+          "kind": "link",
+          "transport": "both",
+          "primary": true,
+          "label": {
+            "en": "Add to Kiro",
+            "pt": "Adicionar ao Kiro"
+          },
+          "template": "kiro://kiro.mcp/add?name={{name|uri}}&config={{entry|json|uri}}",
+          "webTemplate": "https://kiro.dev/launch/mcp/add?name={{name|uri}}&config={{entry|json|uri}}",
+          "oneClick": true,
+          "note": {
+            "en": "Kiro shows a confirmation dialog. With header values or a long config (IDE 1.5.49+), choose **Review Full Config**, then **Install MCP Server**.",
+            "pt": "O Kiro mostra uma confirmação. Com valores de header ou config longa (IDE 1.5.49+), escolha **Review Full Config** e depois **Install MCP Server**."
+          },
+          "short": {
+            "en": "Kiro opens and asks you to confirm.",
+            "pt": "O Kiro abre e pede confirmação."
+          }
+        },
+        {
           "id": "config",
           "kind": "config",
           "transport": "both",
-          "primary": true,
           "label": {
             "en": "Add to Kiro's mcp.json",
             "pt": "Coloque no mcp.json do Kiro"
@@ -1934,18 +2554,23 @@
       "sources": [
         {
           "url": "https://kiro.dev/docs/mcp/",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Kiro: MCP"
         },
         {
           "url": "https://kiro.dev/docs/mcp/configuration/",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Kiro: MCP configuration"
+        },
+        {
+          "url": "https://kiro.dev/docs/mcp/share/",
+          "checked": "2026-12-07",
+          "title": "Kiro: Share MCP servers",
+          "quote": "https://kiro.dev/launch/mcp/add?name=<server-name>&config=<url-encoded-config>"
         }
       ],
-      "verified": "2026-11-08",
-      "confidence": "medium",
-      "notes": "A kiro:// install link exists but its format isn't documented."
+      "verified": "2026-12-07",
+      "confidence": "high"
     },
     {
       "id": "le-chat",
@@ -1965,11 +2590,15 @@
         "dcr": true,
         "cimd": null,
         "pkce": null,
-        "headers": true
+        "headers": true,
+        "note": {
+          "en": "Detected automatically on **Connect**: none, HTTP Bearer token / Basic auth (Authorization header), or OAuth 2.1 with DCR.",
+          "pt": "Detectado sozinho ao clicar em **Conectar**: nenhum, token Bearer / Basic auth (header Authorization) ou OAuth 2.1 com DCR."
+        }
       },
       "plans": {
-        "en": "Admins add connectors. On Free, Pro and Student the account owner is the admin; on Team and Enterprise an organization admin adds them.",
-        "pt": "Quem adiciona conectores é o admin. No Free, Pro e Student o dono da conta é o admin; em Team e Enterprise, um admin da organização."
+        "en": "Admins add connectors. On Free, Pro and Student the account owner is the admin. Team and Enterprise aren't covered on the page anymore.",
+        "pt": "Quem adiciona conectores é o admin. No Free, Pro e Student o dono da conta é o admin. A página não fala mais de Team e Enterprise."
       },
       "limits": [
         {
@@ -2014,12 +2643,13 @@
       "sources": [
         {
           "url": "https://docs.mistral.ai/vibe/work/connectors/mcp-connectors",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Mistral Work: MCP connectors"
         }
       ],
-      "verified": "2026-11-08",
-      "confidence": "medium"
+      "verified": "2026-12-07",
+      "confidence": "medium",
+      "notes": "2026-12: the page only calls the product **Work** (Vibe → Vibe Work); \"Le Chat\" no longer appears (old chat is \"Chat (legacy)\"). Steps unchanged."
     },
     {
       "id": "lm-studio",
@@ -2104,21 +2734,21 @@
       "sources": [
         {
           "url": "https://lmstudio.ai/docs/app/mcp/deeplink",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Add to LM Studio button"
         },
         {
           "url": "https://lmstudio.ai/docs/app/mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Use MCP servers"
         },
         {
           "url": "https://lmstudio.ai/blog/lmstudio-v0.3.17",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "LM Studio 0.3.17"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -2131,7 +2761,7 @@
       "docs": "https://manus.im/docs/integrations/custom-mcp.md",
       "openUrl": "https://manus.im/app?openConnectors=true",
       "transports": {
-        "stdio": false,
+        "stdio": null,
         "http": true,
         "sse": null
       },
@@ -2148,8 +2778,8 @@
       },
       "limits": [
         {
-          "en": "Remote HTTPS servers only.",
-          "pt": "Só servidores remotos em HTTPS."
+          "en": "Custom servers are added by HTTPS URL; a command-based Custom MCP and JSON import also exist, but where the command runs isn't documented.",
+          "pt": "Servidores próprios entram por URL HTTPS; também existem Custom MCP por comando e importação por JSON, mas não está documentado onde o comando roda."
         }
       ],
       "methods": [
@@ -2174,12 +2804,12 @@
           },
           "steps": [
             {
-              "en": "Go to **Settings → Integrations → Custom MCP Servers → Add Server**.",
-              "pt": "Vá em **Settings → Integrations → Custom MCP Servers → Add Server**."
+              "en": "Click **Create → Add MCP by URL** (older docs: **Settings → Integrations → Custom MCP Servers → Add Server**).",
+              "pt": "Clique em **Create → Add MCP by URL** (docs antigas: **Settings → Integrations → Custom MCP Servers → Add Server**)."
             },
             {
-              "en": "Name: **{{displayName}}**. URL: the server URL above.{{#hasHeaders}} Authentication: the key the server needs.{{/hasHeaders}}",
-              "pt": "Nome: **{{displayName}}**. URL: a URL do servidor acima.{{#hasHeaders}} Autenticação: a chave que o servidor pede.{{/hasHeaders}}"
+              "en": "Server name: **{{displayName}}**. Server URL: the server URL above.{{#hasHeaders}} Authentication: the key the server needs.{{/hasHeaders}}",
+              "pt": "Server name: **{{displayName}}**. Server URL: a URL do servidor acima.{{#hasHeaders}} Autenticação: a chave que o servidor pede.{{/hasHeaders}}"
             },
             {
               "en": "Save; Manus tests the connection and lists the tools.",
@@ -2191,16 +2821,21 @@
       "sources": [
         {
           "url": "https://manus.im/docs/integrations/custom-mcp.md",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Manus: custom MCP servers"
         },
         {
           "url": "https://manus.im/docs/integrations/connectors.md",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Manus connectors"
+        },
+        {
+          "url": "https://manus.im/features/connectors",
+          "checked": "2026-12-07",
+          "title": "Manus connectors feature page"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -2210,7 +2845,7 @@
       "category": "desktop",
       "color": "#7c3aed",
       "homepage": "https://msty.ai",
-      "docs": "https://docs.msty.ai/studio/toolbox/tools",
+      "docs": "https://docs.msty.ai/studio/v3/toolbox/tools",
       "transports": {
         "stdio": true,
         "http": true,
@@ -2219,13 +2854,17 @@
       "auth": {
         "oauth": true,
         "dcr": null,
-        "cimd": null,
+        "cimd": true,
         "pkce": null,
-        "headers": true
+        "headers": true,
+        "note": {
+          "en": "The 3.x docs list bearer token and OAuth; custom headers are documented only for 2.x.",
+          "pt": "A documentação do 3.x cita bearer token e OAuth; headers personalizados só estão documentados no 2.x."
+        }
       },
       "plans": {
-        "en": "Not stated. Studio Web needs Studio Desktop to run tools.",
-        "pt": "Não informado. O Studio Web precisa do Studio Desktop para rodar ferramentas."
+        "en": "Not stated. Desktop is on 3.x; Studio Web stays on 2.x and needs Studio Desktop (Remote Connections or Sidecar) to run tools. 3.x doesn't support Enterprise features yet.",
+        "pt": "Não informado. O Desktop está no 3.x; o Studio Web fica no 2.x e precisa do Studio Desktop (Remote Connections ou Sidecar) para rodar ferramentas. O 3.x ainda não tem os recursos do Enterprise."
       },
       "limits": [
         {
@@ -2276,12 +2915,29 @@
       ],
       "sources": [
         {
-          "url": "https://docs.msty.ai/studio/toolbox/tools",
-          "checked": "2026-11-08",
-          "title": "Msty Studio: Tools"
+          "url": "https://docs.msty.ai/studio/v3/toolbox/tools",
+          "checked": "2026-12-07",
+          "title": "Msty Studio 3: Tools"
+        },
+        {
+          "url": "https://docs.msty.ai/studio/v3/getting-started",
+          "checked": "2026-12-07",
+          "title": "Msty Studio 3: Getting started",
+          "quote": "Msty Studio 3.x does not currently support Enterprise features"
+        },
+        {
+          "url": "https://docs.msty.ai/studio/v2/toolbox/tools",
+          "checked": "2026-12-07",
+          "title": "Msty Studio 2: Tools"
+        },
+        {
+          "url": "https://msty.ai/resources/changelog/studio/",
+          "checked": "2026-12-07",
+          "title": "Msty Studio changelog",
+          "quote": "Added CIMD support for MCP OAuth registration"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -2355,16 +3011,16 @@
       "sources": [
         {
           "url": "https://www.notion.com/help/connect-mcp-servers-to-your-notion-agent",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Connect MCP servers to your Notion Agent"
         },
         {
           "url": "https://www.notion.com/help/mcp-connections-for-custom-agents",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "MCP connections for Custom Agents"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high"
     },
     {
@@ -2459,21 +3115,21 @@
       "sources": [
         {
           "url": "https://opencode.ai/docs/mcp-servers/",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "OpenCode MCP servers"
         },
         {
           "url": "https://opencode.ai/docs/config/",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "OpenCode config"
         },
         {
-          "url": "https://github.com/sst/opencode/blob/dev/packages/web/src/content/docs/mcp-servers.mdx",
-          "checked": "2026-11-08",
+          "url": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
+          "checked": "2026-12-07",
           "title": "MCP servers doc source"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high"
     },
     {
@@ -2485,36 +3141,44 @@
       "homepage": "https://www.perplexity.ai",
       "docs": "https://www.perplexity.ai/help-center/en/articles/11502712-local-and-remote-mcps-for-perplexity",
       "transports": {
-        "stdio": true,
+        "stdio": false,
         "http": true,
         "sse": true
       },
       "auth": {
-        "oauth": null,
-        "dcr": null,
+        "oauth": true,
+        "dcr": true,
         "cimd": null,
         "pkce": null,
-        "headers": null
+        "headers": false,
+        "note": {
+          "en": "OAuth (DCR, or enter Client ID and Secret; redirect `https://www.perplexity.ai/rest/connections/oauth_callback`), a static API key, or none. No custom request headers except the two Cloudflare Access service-token headers.",
+          "pt": "OAuth (DCR, ou informe Client ID e Secret; redirect `https://www.perplexity.ai/rest/connections/oauth_callback`), uma chave de API fixa ou nenhum. Sem headers próprios, exceto os dois headers de service token do Cloudflare Access."
+        }
       },
       "plans": {
-        "en": "Not stated for custom servers. Local servers need the Mac App Store app.",
-        "pt": "Não informado para servidores próprios. Servidores locais precisam do app da Mac App Store."
+        "en": "Plugins is on individual plans and Enterprise (Self-Serve and sales-assisted). In an organization, members need an admin to turn on **Allow members to add custom connectors** (off by default).",
+        "pt": "Plugins está nos planos individuais e no Enterprise (Self-Serve e com vendas). Numa organização, membros precisam que um admin ligue **Allow members to add custom connectors** (desligado por padrão)."
       },
       "limits": [
         {
-          "en": "Local servers only on macOS (Mac App Store app with the PerplexityXPC helper).",
-          "pt": "Servidores locais só no macOS (app da Mac App Store com o helper PerplexityXPC)."
+          "en": "Remote servers only: the Mac app doesn't support adding your own local (command-based) servers.",
+          "pt": "Só servidores remotos: o app de Mac não aceita adicionar servidores locais (por comando)."
         },
         {
-          "en": "Auth options for remote servers aren't documented.",
-          "pt": "As opções de login para servidores remotos não estão documentadas."
+          "en": "No field for custom request headers, so the server can't require one (Cloudflare Access tokens are the only exception).",
+          "pt": "Não há campo para headers próprios, então o servidor não pode exigir nenhum (a exceção são os tokens do Cloudflare Access)."
+        },
+        {
+          "en": "Use an `https://` URL; names up to 64 characters.",
+          "pt": "Use uma URL `https://`; nomes com até 64 caracteres."
         }
       ],
       "methods": [
         {
           "id": "steps",
           "kind": "steps",
-          "transport": "both",
+          "transport": "http",
           "primary": true,
           "label": {
             "en": "In Perplexity",
@@ -2522,29 +3186,45 @@
           },
           "steps": [
             {
-              "en": "Open **Plugins** in the sidebar → **Add custom**.",
-              "pt": "Abra **Plugins** na barra lateral → **Add custom**."
+              "en": "Open **Plugins** in the sidebar → **Add custom** → **Add MCP connector** and choose **Remote**.",
+              "pt": "Abra **Plugins** na barra lateral → **Add custom** → **Add MCP connector** e escolha **Remote**."
             },
             {
-              "en": "{{#isRemote}}Enter **{{displayName}}** and the server URL above, then sign in.{{/isRemote}}{{^isRemote}}On the **Simple** tab: name **{{displayName}}**, command `{{command}}{{#args?}} {{args|shell}}{{/args?}}`. Save.{{/isRemote}}",
-              "pt": "{{#isRemote}}Coloque **{{displayName}}** e a URL do servidor acima, depois entre na sua conta.{{/isRemote}}{{^isRemote}}Na aba **Simple**: nome **{{displayName}}**, comando `{{command}}{{#args?}} {{args|shell}}{{/args?}}`. Salve.{{/isRemote}}"
+              "en": "Name: **{{displayName}}**. MCP server URL: the URL above.{{^oauth}} Under **Advanced**, set **Authentication** to **API Key** or **None**.{{/oauth}}{{#sse}} Under **Advanced**, set **Transport** to **SSE**.{{/sse}}",
+              "pt": "Nome: **{{displayName}}**. MCP server URL: a URL acima.{{^oauth}} Em **Advanced**, coloque **Authentication** em **API Key** ou **None**.{{/oauth}}{{#sse}} Em **Advanced**, coloque **Transport** em **SSE**.{{/sse}}"
             },
             {
-              "en": "Turn it on under **Sources** on the home page.",
-              "pt": "Ligue em **Sources** na página inicial."
+              "en": "Tick **I understand custom connectors can introduce risks**, click **Add**, then select the connector card to sign in and turn it on.",
+              "pt": "Marque **I understand custom connectors can introduce risks**, clique em **Add** e depois no card do conector para entrar e ativá-lo."
             }
-          ]
+          ],
+          "headers": false
         }
       ],
       "sources": [
         {
           "url": "https://www.perplexity.ai/help-center/en/articles/11502712-local-and-remote-mcps-for-perplexity",
-          "checked": "2026-11-08",
-          "title": "Local and remote MCPs for Perplexity"
+          "checked": "2026-12-07",
+          "title": "Local and Remote MCPs for Perplexity",
+          "quote": "The Perplexity Mac app doesn't currently support adding your own local (command-based) MCP servers."
+        },
+        {
+          "url": "https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors",
+          "checked": "2026-12-07",
+          "title": "Adding Custom Remote Connectors",
+          "quote": "the connector form has no field for custom request headers, so your server must not require any other custom header."
+        },
+        {
+          "url": "https://www.perplexity.ai/help-center/en/articles/2026100701-what-are-plugins",
+          "checked": "2026-12-07",
+          "title": "What are plugins?",
+          "quote": "Plugins is available on individual plans and on Self-Serve and sales-assisted Enterprise organizations."
         }
       ],
-      "verified": "2026-11-08",
-      "confidence": "low"
+      "verified": "2026-12-07",
+      "confidence": "medium",
+      "openUrl": "https://www.perplexity.ai/computer/plugins",
+      "notes": "2026-12: local (stdio) servers are no longer supported; steps rewritten for the remote-only Plugins flow; auth now documented (OAuth/DCR, API key, none)."
     },
     {
       "id": "poke",
@@ -2626,16 +3306,16 @@
       "sources": [
         {
           "url": "https://poke.com/docs/mcp-servers",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Poke: MCP servers"
         },
         {
           "url": "https://poke.com/llms.txt",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Poke llms.txt"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high",
       "notes": "Servers receive X-Poke-User-Id for per-user scoping."
     },
@@ -2702,11 +3382,11 @@
       "sources": [
         {
           "url": "https://manual.raycast.com/ai/model-context-protocol",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Raycast manual: Model Context Protocol"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -2715,8 +3395,8 @@
       "vendor": "Roo Code",
       "category": "ide",
       "color": "#2f7d32",
-      "homepage": "https://roocode.com",
-      "docs": "https://docs.roocode.com/features/mcp/using-mcp-in-roo",
+      "homepage": "https://github.com/RooCodeInc/Roo-Code",
+      "docs": "https://roocodeinc.github.io/Roo-Code/features/mcp/using-mcp-in-roo",
       "transports": {
         "stdio": true,
         "http": true,
@@ -2734,6 +3414,10 @@
         "pt": "Open source; sem restrição de plano."
       },
       "limits": [
+        {
+          "en": "Roo Code was shut down on May 15, 2026 and its repository is archived: no fixes or support. Existing installs still read this config.",
+          "pt": "O Roo Code foi encerrado em 15 de maio de 2026 e o repositório está arquivado: sem correções nem suporte. Instalações existentes ainda leem esta configuração."
+        },
         {
           "en": "URL servers need an explicit `type`: `streamable-http` (with a hyphen) or `sse`.",
           "pt": "Servidores por URL precisam de `type` explícito: `streamable-http` (com hífen) ou `sse`."
@@ -2775,12 +3459,17 @@
       ],
       "sources": [
         {
-          "url": "https://docs.roocode.com/features/mcp/using-mcp-in-roo",
-          "checked": "2026-11-08",
+          "url": "https://roocodeinc.github.io/Roo-Code/features/mcp/using-mcp-in-roo",
+          "checked": "2026-12-07",
           "title": "Using MCP in Roo Code"
+        },
+        {
+          "url": "https://github.com/RooCodeInc/Roo-Code",
+          "checked": "2026-12-07",
+          "title": "Roo Code repository (archived)"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     },
     {
@@ -2819,6 +3508,10 @@
         {
           "en": "Visual Studio also reads `.vscode/mcp.json` and `.cursor/mcp.json` from the solution.",
           "pt": "O Visual Studio também lê `.vscode/mcp.json` e `.cursor/mcp.json` da solução."
+        },
+        {
+          "en": "Visual Studio 2026 18.7+ asks you to trust a server again when its config or tools change.",
+          "pt": "O Visual Studio 2026 18.7+ pede para confiar de novo no servidor quando a config ou as ferramentas mudam."
         }
       ],
       "methods": [
@@ -2874,16 +3567,16 @@
       "sources": [
         {
           "url": "https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Use MCP servers in Visual Studio"
         },
         {
-          "url": "https://github.com/MicrosoftDocs/visualstudio-docs/blob/main/docs/ide/mcp-servers.md",
-          "checked": "2026-11-08",
-          "title": "Doc source"
+          "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes",
+          "checked": "2026-12-07",
+          "title": "Visual Studio 2026 release notes"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high"
     },
     {
@@ -2902,12 +3595,12 @@
       "auth": {
         "oauth": true,
         "dcr": true,
-        "cimd": null,
+        "cimd": true,
         "pkce": true,
         "headers": true,
         "note": {
-          "en": "OAuth with DCR and PKCE; secrets through `${input:...}` prompts or `${env:...}`.",
-          "pt": "OAuth com DCR e PKCE; segredos por `${input:...}` ou `${env:...}`."
+          "en": "OAuth: CIMD when the authorization server advertises it (client_id `https://vscode.dev/oauth/client-metadata.json`), otherwise DCR or a pre-registered client ID. Static headers work, but the Copilot harness can't put `${input:...}` secrets into them.",
+          "pt": "OAuth: CIMD quando o servidor de autorização anuncia suporte (client_id `https://vscode.dev/oauth/client-metadata.json`); senão DCR ou um client ID pré-registrado. Headers fixos funcionam, mas o harness do Copilot não coloca segredos `${input:...}` neles."
         }
       },
       "plans": {
@@ -2916,12 +3609,16 @@
       },
       "limits": [
         {
-          "en": "A chat request can use at most 128 tools.",
-          "pt": "Um pedido no chat usa no máximo 128 ferramentas."
+          "en": "The Copilot harness (default since 1.143) reads `~/.copilot/mcp-config.json` and a workspace-root `.mcp.json`. The old `servers` files (`.vscode/mcp.json`, profile `mcp.json`) belong to the Local harness, deprecated and removed in February 2027; eligible entries are forwarded until then.",
+          "pt": "O harness do Copilot (padrão desde a 1.143) lê `~/.copilot/mcp-config.json` e um `.mcp.json` na raiz do projeto. Os arquivos antigos com `servers` (`.vscode/mcp.json`, `mcp.json` do perfil) são do harness Local, descontinuado e removido em fevereiro de 2027; até lá, entradas compatíveis são repassadas."
         },
         {
-          "en": "Workspace servers need Workspace Trust.",
-          "pt": "Servidores do projeto exigem Workspace Trust."
+          "en": "Servers that use `${input:...}` or `${command:...}` aren't forwarded to the Copilot harness.",
+          "pt": "Servidores que usam `${input:...}` ou `${command:...}` não são repassados ao harness do Copilot."
+        },
+        {
+          "en": "VS Code asks you to trust a server before it starts.",
+          "pt": "O VS Code pede para você confiar no servidor antes de iniciá-lo."
         },
         {
           "en": "The install link opens a review screen; the person clicks **Install**.",
@@ -3002,56 +3699,71 @@
           "kind": "config",
           "transport": "both",
           "label": {
-            "en": "Or in the config file",
-            "pt": "Ou no arquivo de configuração"
+            "en": "Or in mcp-config.json",
+            "pt": "Ou no mcp-config.json"
           },
           "vars": {
+            "e": {
+              "type": "{{#isRemote}}{{transport}}{{/isRemote}}{{^isRemote}}stdio{{/isRemote}}",
+              "...": "{{entry}}",
+              "tools": [
+                "*"
+              ]
+            },
             "cfg": {
-              "servers": {
-                "{{name}}": {
-                  "type": "{{#isRemote}}{{transport}}{{/isRemote}}{{^isRemote}}stdio{{/isRemote}}",
-                  "...": "{{entry}}"
-                }
+              "mcpServers": {
+                "{{name}}": "{{e}}"
               }
             }
           },
           "template": "{{cfg|pretty}}",
           "format": "json",
           "file": {
-            "macos": "~/Library/Application Support/Code/User/mcp.json",
-            "windows": "%APPDATA%\\Code\\User\\mcp.json",
-            "linux": "~/.config/Code/User/mcp.json"
+            "macos": "~/.copilot/mcp-config.json",
+            "windows": "%USERPROFILE%\\.copilot\\mcp-config.json",
+            "linux": "~/.copilot/mcp-config.json"
           },
           "note": {
-            "en": "Uses `servers`, not `mcpServers`. Per project: `.vscode/mcp.json`.",
-            "pt": "Usa `servers`, e não `mcpServers`. Por projeto: `.vscode/mcp.json`."
+            "en": "Copilot Global config (`$COPILOT_HOME` if set), shared with Copilot CLI. Per project: `.mcp.json` at the workspace root, same `mcpServers` shape. The old `servers` format in `.vscode/mcp.json` is deprecated.",
+            "pt": "Configuração Copilot Global (`$COPILOT_HOME`, se definido), compartilhada com o Copilot CLI. Por projeto: `.mcp.json` na raiz, mesmo formato `mcpServers`. O formato antigo `servers` em `.vscode/mcp.json` está descontinuado."
           }
         }
       ],
       "sources": [
         {
           "url": "https://code.visualstudio.com/api/extension-guides/ai/mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "MCP developer guide (install URLs)"
         },
         {
           "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "MCP configuration reference"
         },
         {
           "url": "https://code.visualstudio.com/docs/copilot/customization/mcp-servers",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Use MCP servers in VS Code"
         },
         {
           "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-server-access",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Configure MCP server access"
+        },
+        {
+          "url": "https://code.visualstudio.com/blogs/2026/11/18/copilot-harness",
+          "checked": "2026-12-07",
+          "title": "The Copilot harness (Local harness deprecated, removal Feb 2027)"
+        },
+        {
+          "url": "https://code.visualstudio.com/updates/v1_146",
+          "checked": "2026-12-07",
+          "title": "VS Code 1.146 release notes (2026-11-11)"
         }
       ],
-      "verified": "2026-11-08",
-      "confidence": "high"
+      "verified": "2026-12-07",
+      "confidence": "medium",
+      "notes": "2026-12: config method moved from profile mcp.json (`servers`) to the Copilot harness file ~/.copilot/mcp-config.json (`mcpServers`, `tools`). Install link format unchanged; docs now only show https://vscode.dev/redirect?url=<vscode: link>, but /redirect/mcp/install?name=&config= still 302s to vscode:mcp/install. `code --add-mcp` still writes to the profile config. The 128-tool cap and plan list are no longer stated in the docs (not re-confirmed)."
     },
     {
       "id": "warp",
@@ -3130,16 +3842,16 @@
       "sources": [
         {
           "url": "https://docs.warp.dev/agents/capabilities/mcp/",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Warp: MCP servers"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "high"
     },
     {
       "id": "windsurf",
-      "name": "Windsurf",
+      "name": "Windsurf (Devin Desktop)",
       "vendor": "Cognition",
       "category": "ide",
       "color": "#0b8f6b",
@@ -3247,23 +3959,29 @@
       "sources": [
         {
           "url": "https://docs.devin.ai/desktop/cascade/mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Devin Local customizations (Windsurf Cascade MCP)"
         },
         {
           "url": "https://docs.devin.ai/cli/extensibility/mcp/configuration",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Devin CLI MCP configuration"
         },
         {
           "url": "https://docs.devin.ai/cli/reference/configuration/read-config-from",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Config import sources"
+        },
+        {
+          "url": "https://docs.devin.ai/desktop/changelog",
+          "checked": "2026-12-07",
+          "title": "Devin Desktop changelog",
+          "quote": "Windsurf is now Devin Desktop. (v3.0.12, June 2, 2026)"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium",
-      "notes": "docs.windsurf.com/windsurf/cascade/mcp 308-redirects to docs.devin.ai. No install deeplink documented."
+      "notes": "Windsurf was renamed Devin Desktop in v3.0.12 (2026-06-02); windsurf.com 308-redirects to devin.ai/desktop and docs.windsurf.com to docs.devin.ai. No install deeplink documented. Releases v3.14–v3.16.16 (to 2026-12-03) bring no MCP install/config changes."
     },
     {
       "id": "zed",
@@ -3324,19 +4042,24 @@
             "linux": "~/.config/zed/settings.json"
           },
           "note": {
-            "en": "Run **zed: open settings file** and merge into `context_servers`. Or use **Settings → AI → MCP Servers → Add Server**.",
-            "pt": "Rode **zed: open settings file** e junte em `context_servers`. Ou use **Settings → AI → MCP Servers → Add Server**."
+            "en": "Run **zed: open settings file** and merge into `context_servers`. Or use **Settings → AI → MCP Servers → Add Server → Add Remote Server** (or **Add Local Server**).",
+            "pt": "Rode **zed: open settings file** e junte em `context_servers`. Ou use **Settings → AI → MCP Servers → Add Server → Add Remote Server** (ou **Add Local Server**)."
           }
         }
       ],
       "sources": [
         {
           "url": "https://zed.dev/docs/ai/mcp",
-          "checked": "2026-11-08",
+          "checked": "2026-12-07",
           "title": "Model Context Protocol in Zed"
+        },
+        {
+          "url": "https://zed.dev/releases/stable",
+          "checked": "2026-12-07",
+          "title": "Zed stable release notes"
         }
       ],
-      "verified": "2026-11-08",
+      "verified": "2026-12-07",
       "confidence": "medium"
     }
   ]

@@ -19,8 +19,8 @@
     "pkce": true,
     "headers": true,
     "note": {
-      "en": "CIMD is opt-in per server with `oauth.clientMetadataUrl`. The IDE can't use OAuth clients that need a secret; the CLI can.",
-      "pt": "CIMD é opcional por servidor com `oauth.clientMetadataUrl`. A IDE não usa clientes OAuth que exigem segredo; o CLI usa."
+      "en": "CIMD is opt-in per server with `oauth.clientMetadataUrl` (Kiro hosts its own metadata document). The IDE can't use OAuth clients that need a secret; the CLI can. Kiro Web and Mobile ignore the OAuth settings and use headers or Powers.",
+      "pt": "CIMD é opcional por servidor com `oauth.clientMetadataUrl` (o Kiro hospeda o próprio documento de metadados). A IDE não usa clientes OAuth que exigem segredo; o CLI usa. Kiro Web e Mobile ignoram as opções de OAuth e usam headers ou Powers."
     }
   },
   "plans": {
@@ -39,10 +39,30 @@
   ],
   "methods": [
     {
+      "id": "link",
+      "kind": "link",
+      "transport": "both",
+      "primary": true,
+      "label": {
+        "en": "Add to Kiro",
+        "pt": "Adicionar ao Kiro"
+      },
+      "template": "kiro://kiro.mcp/add?name={{name|uri}}&config={{entry|json|uri}}",
+      "webTemplate": "https://kiro.dev/launch/mcp/add?name={{name|uri}}&config={{entry|json|uri}}",
+      "oneClick": true,
+      "note": {
+        "en": "Kiro shows a confirmation dialog. With header values or a long config (IDE 1.5.49+), choose **Review Full Config**, then **Install MCP Server**.",
+        "pt": "O Kiro mostra uma confirmação. Com valores de header ou config longa (IDE 1.5.49+), escolha **Review Full Config** e depois **Install MCP Server**."
+      },
+      "short": {
+        "en": "Kiro opens and asks you to confirm.",
+        "pt": "O Kiro abre e pede confirmação."
+      }
+    },
+    {
       "id": "config",
       "kind": "config",
       "transport": "both",
-      "primary": true,
       "label": {
         "en": "Add to Kiro's mcp.json",
         "pt": "Coloque no mcp.json do Kiro"
@@ -70,16 +90,21 @@
   "sources": [
     {
       "url": "https://kiro.dev/docs/mcp/",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Kiro: MCP"
     },
     {
       "url": "https://kiro.dev/docs/mcp/configuration/",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Kiro: MCP configuration"
+    },
+    {
+      "url": "https://kiro.dev/docs/mcp/share/",
+      "checked": "2026-12-07",
+      "title": "Kiro: Share MCP servers",
+      "quote": "https://kiro.dev/launch/mcp/add?name=<server-name>&config=<url-encoded-config>"
     }
   ],
-  "verified": "2026-11-08",
-  "confidence": "medium",
-  "notes": "A kiro:// install link exists but its format isn't documented."
+  "verified": "2026-12-07",
+  "confidence": "high"
 }

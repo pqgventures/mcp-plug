@@ -6,42 +6,69 @@
   "category": "desktop",
   "color": "#f59e0b",
   "homepage": "https://boltai.com",
-  "docs": "https://docs.boltai.com/docs/plugins/mcp-servers.md",
+  "docs": "https://help.boltai.com/en/articles/3595143-mcp-servers-and-connectors",
   "transports": {
     "stdio": true,
-    "http": null,
+    "http": true,
     "sse": true
   },
   "auth": {
-    "oauth": null,
+    "oauth": true,
     "dcr": null,
     "cimd": null,
     "pkce": null,
-    "headers": null
+    "headers": true,
+    "note": {
+      "en": "Custom connectors offer No authentication, OAuth (browser) or Custom headers.",
+      "pt": "Conectores personalizados oferecem No authentication, OAuth (browser) ou Custom headers."
+    }
   },
   "plans": {
-    "en": "MCP since Mac app 1.34; plan not stated.",
-    "pt": "MCP desde o app de Mac 1.34; plano não informado."
+    "en": "Plan not stated.",
+    "pt": "Plano não informado."
   },
   "limits": [
     {
-      "en": "The Mac app runs local servers; the iOS app only remote ones.",
-      "pt": "O app de Mac roda servidores locais; o de iOS, só remotos."
+      "en": "Connectors (remote) sync with Cloud Sync; local MCP servers stay on the Mac.",
+      "pt": "Conectores (remotos) sincronizam pelo Cloud Sync; servidores MCP locais ficam no Mac."
     },
     {
-      "en": "The Mac config doesn't sync between devices.",
-      "pt": "A configuração do Mac não sincroniza entre aparelhos."
+      "en": "The iOS app only runs remote servers.",
+      "pt": "O app de iOS só roda servidores remotos."
     }
   ],
   "methods": [
     {
+      "id": "connector",
+      "kind": "steps",
+      "transport": "http",
+      "primary": true,
+      "label": {
+        "en": "Custom connector (Mac)",
+        "pt": "Conector personalizado (Mac)"
+      },
+      "steps": [
+        {
+          "en": "Open **Settings › Connectors** and click **+**.",
+          "pt": "Abra **Settings › Connectors** e clique em **+**."
+        },
+        {
+          "en": "Enter **{{displayName}}** as the Name and the server URL above as the **Endpoint URL**.",
+          "pt": "Coloque **{{displayName}}** em Name e a URL do servidor acima em **Endpoint URL**."
+        },
+        {
+          "en": "Under **Authentication**, choose {{#oauth}}**OAuth (browser)** and sign in{{/oauth}}{{^oauth}}{{#hasHeaders}}**Custom headers** and add the headers above{{/hasHeaders}}{{^hasHeaders}}**No authentication**{{/hasHeaders}}{{/oauth}}, then click **Save & Connect**.",
+          "pt": "Em **Authentication**, escolha {{#oauth}}**OAuth (browser)** e faça login{{/oauth}}{{^oauth}}{{#hasHeaders}}**Custom headers** e adicione os headers acima{{/hasHeaders}}{{^hasHeaders}}**No authentication**{{/hasHeaders}}{{/oauth}} e clique em **Save & Connect**."
+        }
+      ]
+    },
+    {
       "id": "config",
       "kind": "config",
       "transport": "stdio",
-      "primary": true,
       "label": {
-        "en": "Settings → Plugins → + (Mac)",
-        "pt": "Settings → Plugins → + (Mac)"
+        "en": "Settings › MCP Servers › Edit Configuration (Mac)",
+        "pt": "Settings › MCP Servers › Edit Configuration (Mac)"
       },
       "format": "json",
       "vars": {
@@ -52,9 +79,12 @@
         }
       },
       "template": "{{cfg|pretty}}",
+      "file": {
+        "macos": "~/.boltai/mcp.json"
+      },
       "note": {
-        "en": "Or **… → Import from Cursor / Claude** if you already set it up there.",
-        "pt": "Ou **… → Import from Cursor / Claude** se você já configurou lá."
+        "en": "Click **Save** when done. Or open the **⋯** menu next to Local MCP Servers and choose **Import from Cursor** or **Import from Claude Desktop**.",
+        "pt": "Clique em **Save** no fim. Ou abra o menu **⋯** ao lado de Local MCP Servers e escolha **Import from Cursor** ou **Import from Claude Desktop**."
       }
     },
     {
@@ -75,16 +105,22 @@
   ],
   "sources": [
     {
-      "url": "https://docs.boltai.com/docs/plugins/mcp-servers.md",
-      "checked": "2026-11-08",
-      "title": "BoltAI: MCP servers"
+      "url": "https://help.boltai.com/en/articles/3595143-mcp-servers-and-connectors",
+      "checked": "2026-12-07",
+      "title": "BoltAI: MCP servers and connectors",
+      "quote": "Local servers are listed in the file ~/.boltai/mcp.json"
     },
     {
-      "url": "https://docs.boltai.com/docs/boltai-mobile/mcp-servers.md",
-      "checked": "2026-11-08",
+      "url": "https://help.boltai.com/en/articles/9818243-whats-new-in-boltai-3",
+      "checked": "2026-12-07",
+      "title": "What's new in BoltAI 3"
+    },
+    {
+      "url": "https://boltai.com/docs/boltai-mobile/mcp-servers.md",
+      "checked": "2026-12-07",
       "title": "BoltAI mobile: MCP servers"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "low"
 }

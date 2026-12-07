@@ -35,6 +35,10 @@
     {
       "en": "Visual Studio also reads `.vscode/mcp.json` and `.cursor/mcp.json` from the solution.",
       "pt": "O Visual Studio também lê `.vscode/mcp.json` e `.cursor/mcp.json` da solução."
+    },
+    {
+      "en": "Visual Studio 2026 18.7+ asks you to trust a server again when its config or tools change.",
+      "pt": "O Visual Studio 2026 18.7+ pede para confiar de novo no servidor quando a config ou as ferramentas mudam."
     }
   ],
   "methods": [
@@ -90,15 +94,15 @@
   "sources": [
     {
       "url": "https://learn.microsoft.com/en-us/visualstudio/ide/mcp-servers",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Use MCP servers in Visual Studio"
     },
     {
-      "url": "https://github.com/MicrosoftDocs/visualstudio-docs/blob/main/docs/ide/mcp-servers.md",
-      "checked": "2026-11-08",
-      "title": "Doc source"
+      "url": "https://learn.microsoft.com/en-us/visualstudio/releases/2026/release-notes",
+      "checked": "2026-12-07",
+      "title": "Visual Studio 2026 release notes"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high"
 }

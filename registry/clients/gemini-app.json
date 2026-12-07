@@ -20,13 +20,13 @@
     "pkce": true,
     "headers": null,
     "note": {
-      "en": "The server must offer Dynamic Client Registration; CIMD-only servers fail.",
-      "pt": "O servidor precisa oferecer Dynamic Client Registration; servidores só com CIMD falham."
+      "en": "OAuth with PKCE. The server should offer Dynamic Client Registration (a `registration_endpoint`; CIMD alone isn't enough). Without DCR, enter a client ID and secret under **Advanced features → Show more**.",
+      "pt": "OAuth com PKCE. O servidor deve oferecer Dynamic Client Registration (um `registration_endpoint`; só CIMD não basta). Sem DCR, informe client ID e secret em **Advanced features → Show more**."
     }
   },
   "plans": {
-    "en": "Personal Google accounts, 18+, in the US, in English, with Keep Activity on. Workspace has a separate path in Gemini Enterprise.",
-    "pt": "Contas Google pessoais, 18+, nos EUA, em inglês, com a Atividade ligada. O Workspace tem caminho próprio no Gemini Enterprise."
+    "en": "Personal Google accounts, 18+, in the US, in English, with History on. Not available with work or school accounts; Workspace has a separate path in Gemini Enterprise.",
+    "pt": "Contas Google pessoais, 18+, nos EUA, em inglês, com o Histórico ligado. Não funciona com contas de trabalho ou escola; o Workspace tem caminho próprio no Gemini Enterprise."
   },
   "limits": [
     {
@@ -66,12 +66,16 @@
       },
       "steps": [
         {
-          "en": "Add a custom app and paste the server URL above.",
-          "pt": "Adicione um app personalizado e cole a URL do servidor acima."
+          "en": "Under **Custom apps**, click **Add a custom app** (if Connected Apps isn't in Settings, look under **Personal Intelligence**).",
+          "pt": "Em **Custom apps**, clique em **Add a custom app** (se Connected Apps não aparecer em Settings, procure em **Personal Intelligence**)."
         },
         {
-          "en": "Link your account, then type **@** and pick **{{displayName}}** in a chat.",
-          "pt": "Vincule sua conta e, numa conversa, digite **@** e escolha **{{displayName}}**."
+          "en": "Paste the server URL above, click **Next** and follow the prompts to link your account.",
+          "pt": "Cole a URL do servidor acima, clique em **Next** e siga as instruções para vincular sua conta."
+        },
+        {
+          "en": "In a chat, type **@** and pick **{{displayName}}**.",
+          "pt": "Numa conversa, digite **@** e escolha **{{displayName}}**."
         }
       ]
     }
@@ -79,21 +83,21 @@
   "sources": [
     {
       "url": "https://support.google.com/gemini/answer/17209137",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Gemini Help: connected apps"
     },
     {
       "url": "https://developers.google.com/connected-apps/mcp/dev-mode",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Connected Apps: Developer Mode"
     },
     {
       "url": "https://developers.google.com/connected-apps/mcp/oauth",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Connected Apps: OAuth"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium",
-  "notes": "Exact click path inferred; help article sections were collapsed when fetched."
+  "notes": "Click path from the help article (Settings → Connected Apps → Custom apps → Add a custom app → URL → Next). The 'Activity' requirement is now worded 'History on'."
 }

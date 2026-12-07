@@ -2,6 +2,23 @@
 
 Dates are when the registry was checked. Versions follow semver: minor for new clients or install methods, patch for corrections.
 
+## 0.3.0 — 2026-12-07
+
+Monthly review: all 35 clients re-read, 4 new.
+
+- New clients: Antigravity (`agy mcp add` or `~/.gemini/config/mcp_config.json`), Factory Droid (`droid mcp add` or `~/.factory/mcp.json`), Grok (remote connectors at grok.com/connectors) and Grok Build CLI (`grok mcp add` or `~/.grok/config.toml`).
+- VS Code: the config method now writes the Copilot Global file `~/.copilot/mcp-config.json` with `mcpServers` (Copilot harness, default since 1.143). The `servers` format in `.vscode/mcp.json` belongs to the Local harness, removed in February 2027. Deeplink and `code --add-mcp` unchanged.
+- Kiro: new one-click link `kiro://kiro.mcp/add?name=…&config=…` (web fallback `kiro.dev/launch/mcp/add`); the config file is now secondary. CIMD supported.
+- JetBrains: new method for Air (bundled from 2026.3), `~/.jetbrains/mcp/mcp.json`. Junie supports CIMD, then DCR.
+- BoltAI: remote servers, OAuth and headers; new primary Connectors method; config moved to `~/.boltai/mcp.json`.
+- Perplexity: local servers are gone; remote-only flow under Plugins → Add custom → Add MCP connector. `openUrl` is `perplexity.ai/computer/plugins`.
+- Claude (web and desktop): up to 4 fixed request headers on every plan, so the add-link and steps methods now also show for servers with headers. ChatGPT: CIMD preferred, Pro read/fetch only, final button is **Create as a plugin**.
+- Continue: headers via `requestOptions.headers`. Copilot CLI and Augment: OAuth (DCR; CIMD on Copilot CLI). Msty: 3.x docs, CIMD.
+- Renames and status: Cursor docs now live under Grok Build (`cursor://` link and `~/.cursor/` unchanged), Windsurf is Windsurf (Devin Desktop), Le Chat is Work. Roo Code was shut down on 2026-05-15 (repo archived); Amazon Q Developer ends support on 2027-04-30.
+- Smaller: Manus (Create → Add MCP by URL), Copilot Studio (Copilot harness step, per-turn server cap), Zed and Cline paths, Claude Code limits, Amazon Q `default.json`, Visual Studio re-trust on change (18.7), Gemini app needs DCR.
+- Sources: broken Visual Studio GitHub doc replaced by the release notes; opencode docs moved to `anomalyco/opencode`; Codex docs moved to learn.chatgpt.com.
+- research/ECOSYSTEM.md: no spec release after 2026-07-28; next planned 2027-03-30 (six-month cycle). Draft: CIMD points to draft -03, `_meta` back on sampling, elicitation and roots.
+
 ## 0.2.1 — 2026-11-10
 
 - Claude (web and desktop): the add-connector link is now `https://claude.ai/new?modal=add-custom-connector&connectorName=…&connectorUrl=…#customize/connectors`, and `openUrl` is `https://claude.ai/new?modal=add-custom-connector#customize/connectors`. Replaces `claude.ai/customize/connectors?modal=…` and `claude.ai/settings/connectors`.

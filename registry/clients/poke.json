@@ -79,16 +79,16 @@
   "sources": [
     {
       "url": "https://poke.com/docs/mcp-servers",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Poke: MCP servers"
     },
     {
       "url": "https://poke.com/llms.txt",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Poke llms.txt"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "high",
   "notes": "Servers receive X-Poke-User-Id for per-user scoping."
 }

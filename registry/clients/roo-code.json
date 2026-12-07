@@ -5,8 +5,8 @@
   "vendor": "Roo Code",
   "category": "ide",
   "color": "#2f7d32",
-  "homepage": "https://roocode.com",
-  "docs": "https://docs.roocode.com/features/mcp/using-mcp-in-roo",
+  "homepage": "https://github.com/RooCodeInc/Roo-Code",
+  "docs": "https://roocodeinc.github.io/Roo-Code/features/mcp/using-mcp-in-roo",
   "transports": {
     "stdio": true,
     "http": true,
@@ -24,6 +24,10 @@
     "pt": "Open source; sem restrição de plano."
   },
   "limits": [
+    {
+      "en": "Roo Code was shut down on May 15, 2026 and its repository is archived: no fixes or support. Existing installs still read this config.",
+      "pt": "O Roo Code foi encerrado em 15 de maio de 2026 e o repositório está arquivado: sem correções nem suporte. Instalações existentes ainda leem esta configuração."
+    },
     {
       "en": "URL servers need an explicit `type`: `streamable-http` (with a hyphen) or `sse`.",
       "pt": "Servidores por URL precisam de `type` explícito: `streamable-http` (com hífen) ou `sse`."
@@ -65,11 +69,16 @@
   ],
   "sources": [
     {
-      "url": "https://docs.roocode.com/features/mcp/using-mcp-in-roo",
-      "checked": "2026-11-08",
+      "url": "https://roocodeinc.github.io/Roo-Code/features/mcp/using-mcp-in-roo",
+      "checked": "2026-12-07",
       "title": "Using MCP in Roo Code"
+    },
+    {
+      "url": "https://github.com/RooCodeInc/Roo-Code",
+      "checked": "2026-12-07",
+      "title": "Roo Code repository (archived)"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }

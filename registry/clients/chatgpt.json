@@ -20,13 +20,13 @@
     "pkce": true,
     "headers": false,
     "note": {
-      "en": "OAuth 2.1 with DCR or CIMD and PKCE, or no auth. Ask for `offline_access` so people don't have to sign in again when the token expires.",
-      "pt": "OAuth 2.1 com DCR ou CIMD e PKCE, ou sem login. Peça `offline_access` para a pessoa não ter de entrar de novo quando o token vence."
+      "en": "OAuth 2.1 with CIMD (preferred) or DCR and PKCE S256, or no auth. No static API keys or custom headers. Ask for `offline_access` so people don't have to sign in again when the token expires.",
+      "pt": "OAuth 2.1 com CIMD (preferido) ou DCR e PKCE S256, ou sem login. Sem chave de API fixa nem cabeçalhos próprios. Peça `offline_access` para a pessoa não ter de entrar de novo quando o token vence."
     }
   },
   "plans": {
-    "en": "Documented for Business, Enterprise and Edu on the web (admins and owners, or members with the plugin permission). Plus and Pro availability varies; check in your account.",
-    "pt": "Documentado para Business, Enterprise e Edu na web (admins e donos, ou membros com a permissão de plugins). Para Plus e Pro varia; confira na sua conta."
+    "en": "Full MCP on Business, Enterprise and Edu (admins and owners, or members granted **Create plugins with MCPs**). Pro can connect custom servers with read/fetch permissions only. Web only, not mobile. Plus isn't documented.",
+    "pt": "MCP completo em Business, Enterprise e Edu (admins e donos, ou membros com a permissão **Create plugins with MCPs**). No Pro dá para conectar servidores próprios só com permissão de leitura/busca. Só na web, não no celular. Plus não é documentado."
   },
   "limits": [
     {
@@ -78,8 +78,8 @@
           "pt": "Nome: **{{displayName}}**. Conexão: cole a URL do servidor acima."
         },
         {
-          "en": "Authentication: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}None{{/oauth}}**. Confirm the risk notice and click **Create**.",
-          "pt": "Autenticação: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}Nenhuma{{/oauth}}**. Confirme o aviso e clique em **Criar**."
+          "en": "Authentication: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}None{{/oauth}}**. Check **I understand and want to continue** and click **Create as a plugin**.",
+          "pt": "Autenticação: **{{#oauth}}OAuth{{/oauth}}{{^oauth}}Nenhuma{{/oauth}}**. Marque **I understand and want to continue** e clique em **Create as a plugin**."
         },
         {
           "en": "In a new chat, type **@** and pick **{{displayName}}**.",
@@ -87,34 +87,34 @@
         }
       ],
       "note": {
-        "en": "On older accounts the path is **Settings → Apps → Advanced → Developer mode → Create**.",
-        "pt": "Em contas antigas o caminho é **Configurações → Apps → Avançado → Modo desenvolvedor → Criar**."
+        "en": "Developer mode isn't needed. The older flow is **Apps → Create**, then **Scan Tools** → **Create**.",
+        "pt": "Não precisa do modo desenvolvedor. O fluxo antigo é **Apps → Create**, depois **Scan Tools** → **Create**."
       }
     }
   ],
   "sources": [
     {
       "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Connecting custom MCP servers in ChatGPT"
     },
     {
       "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Connect a plugin to ChatGPT"
     },
     {
       "url": "https://developers.openai.com/plugins/build/auth",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Plugin authentication"
     },
     {
       "url": "https://developers.openai.com/plugins/deploy/submission",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Submit a plugin"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium",
-  "notes": "2026: Apps/connectors became Plugins (chatgpt.com/plugins). No documented prefill parameters. Plus/Pro availability unverified."
+  "notes": "2026: Apps/connectors became Plugins (chatgpt.com/plugins). No documented prefill parameters. Plus availability undocumented; query-string 424 limit not re-confirmed 2026-12-07. Plugins can be edited in ChatGPT since 2026-12-03 (release notes)."
 }

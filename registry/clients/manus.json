@@ -9,7 +9,7 @@
   "docs": "https://manus.im/docs/integrations/custom-mcp.md",
   "openUrl": "https://manus.im/app?openConnectors=true",
   "transports": {
-    "stdio": false,
+    "stdio": null,
     "http": true,
     "sse": null
   },
@@ -26,8 +26,8 @@
   },
   "limits": [
     {
-      "en": "Remote HTTPS servers only.",
-      "pt": "Só servidores remotos em HTTPS."
+      "en": "Custom servers are added by HTTPS URL; a command-based Custom MCP and JSON import also exist, but where the command runs isn't documented.",
+      "pt": "Servidores próprios entram por URL HTTPS; também existem Custom MCP por comando e importação por JSON, mas não está documentado onde o comando roda."
     }
   ],
   "methods": [
@@ -52,12 +52,12 @@
       },
       "steps": [
         {
-          "en": "Go to **Settings → Integrations → Custom MCP Servers → Add Server**.",
-          "pt": "Vá em **Settings → Integrations → Custom MCP Servers → Add Server**."
+          "en": "Click **Create → Add MCP by URL** (older docs: **Settings → Integrations → Custom MCP Servers → Add Server**).",
+          "pt": "Clique em **Create → Add MCP by URL** (docs antigas: **Settings → Integrations → Custom MCP Servers → Add Server**)."
         },
         {
-          "en": "Name: **{{displayName}}**. URL: the server URL above.{{#hasHeaders}} Authentication: the key the server needs.{{/hasHeaders}}",
-          "pt": "Nome: **{{displayName}}**. URL: a URL do servidor acima.{{#hasHeaders}} Autenticação: a chave que o servidor pede.{{/hasHeaders}}"
+          "en": "Server name: **{{displayName}}**. Server URL: the server URL above.{{#hasHeaders}} Authentication: the key the server needs.{{/hasHeaders}}",
+          "pt": "Server name: **{{displayName}}**. Server URL: a URL do servidor acima.{{#hasHeaders}} Autenticação: a chave que o servidor pede.{{/hasHeaders}}"
         },
         {
           "en": "Save; Manus tests the connection and lists the tools.",
@@ -69,15 +69,20 @@
   "sources": [
     {
       "url": "https://manus.im/docs/integrations/custom-mcp.md",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Manus: custom MCP servers"
     },
     {
       "url": "https://manus.im/docs/integrations/connectors.md",
-      "checked": "2026-11-08",
+      "checked": "2026-12-07",
       "title": "Manus connectors"
+    },
+    {
+      "url": "https://manus.im/features/connectors",
+      "checked": "2026-12-07",
+      "title": "Manus connectors feature page"
     }
   ],
-  "verified": "2026-11-08",
+  "verified": "2026-12-07",
   "confidence": "medium"
 }
